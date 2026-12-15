@@ -1,0 +1,592 @@
+/**
+ * DIGITAL PORTFOLIO — SCRIPT (HOMEPAGE)
+ * Chức năng:
+ *  1. Đóng/mở menu điều hướng trên thiết bị di động.
+ *  2. Trạng thái Header khi cuộn trang.
+ *  3. Hiệu ứng xuất hiện tinh tế (IntersectionObserver), tôn trọng prefers-reduced-motion.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  const menuToggle = document.getElementById('menuToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  /* --------------------------------------------------------------------------
+     1. MENU ĐIỀU HƯỚNG TRÊN ĐIỆN THOẠI
+     -------------------------------------------------------------------------- */
+  const closeMenu = () => {
+    if (!menuToggle || !primaryNav) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Mở menu điều hướng');
+    primaryNav.classList.remove('is-open');
+  };
+
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      const nextState = !isExpanded;
+      menuToggle.setAttribute('aria-expanded', String(nextState));
+      menuToggle.setAttribute(
+        'aria-label',
+        nextState ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'
+      );
+      primaryNav.classList.toggle('is-open', nextState);
+    });
+
+    // Đóng menu khi chọn một liên kết
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeMenu();
+      });
+    });
+
+    // Đóng menu khi nhấn phím Escape
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    // Đóng menu khi nhấn ra ngoài vùng header
+    document.addEventListener('click', (event) => {
+      if (header && !header.contains(event.target)) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     2. TRẠNG THÁI STICKY HEADER KHI CUỘN TRANG
+     -------------------------------------------------------------------------- */
+  const handleScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 12) {
+      header.classList.add('is-scrolled');
+    } else {
+      header.classList.remove('is-scrolled');
+    }
+  };
+
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  /* --------------------------------------------------------------------------
+     3. HIỆU ỨNG XUẤT HIỆN TINH TẾ (TÔN TRỌNG PREFERS-REDUCED-MOTION)
+     -------------------------------------------------------------------------- */
+  const revealElements = document.querySelectorAll('.reveal');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -32px 0px',
+      }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* --------------------------------------------------------------------------
+     4. TRANG DỰ ÁN: ACCORDION 6 BÀI TẬP, MỞ RỘNG TẤT CẢ & HỖ TRỢ IN PDF
+     -------------------------------------------------------------------------- */
+  const projectItems = document.querySelectorAll('.project-item');
+  const toggleAllBtn = document.getElementById('toggleAllProjects');
+  const quickJumpLinks = document.querySelectorAll('[data-project-jump]');
+  const stickyBar = document.getElementById('projectsStickyBar');
+  const floatingDock = document.getElementById('projectFloatingDock');
+  const dockPrevBtn = document.getElementById('dockPrevBtn');
+  const dockNextBtn = document.getElementById('dockNextBtn');
+  const dockCollapseBtn = document.getElementById('dockCollapseBtn');
+  const dockStatusText = document.getElementById('dockStatusText');
+
+  if (projectItems.length > 0) {
+    const itemsArray = Array.from(projectItems);
+    let activeProjectIndex = -1;
+
+    const setProjectState = (item, shouldOpen) => {
+      const trigger = item.querySelector('.project-trigger');
+      const panel = item.querySelector('.project-panel');
+      const actionText = item.querySelector('.project-action-text');
+      if (!trigger || !panel) return;
+
+      item.classList.toggle('is-open', shouldOpen);
+      trigger.setAttribute('aria-expanded', String(shouldOpen));
+      panel.inert = !shouldOpen;
+
+      if (actionText) {
+        actionText.textContent = shouldOpen ? 'Thu gọn' : 'Xem chi tiết';
+      }
+    };
+
+    const syncQuickPills = () => {
+      quickJumpLinks.forEach((link) => {
+        const targetId = link.getAttribute('data-project-jump');
+        const targetItem = targetId ? document.getElementById(targetId) : null;
+        link.classList.toggle('is-active', Boolean(targetItem && targetItem.classList.contains('is-open')));
+      });
+    };
+
+    const syncFloatingDock = () => {
+      if (!floatingDock) return;
+      const openIndices = itemsArray
+        .map((item, idx) => (item.classList.contains('is-open') ? idx : -1))
+        .filter((idx) => idx !== -1);
+
+      if (openIndices.length === 0) {
+        floatingDock.classList.remove('is-visible');
+        floatingDock.setAttribute('aria-hidden', 'true');
+        floatingDock.inert = true;
+        activeProjectIndex = -1;
+        return;
+      }
+
+      if (!openIndices.includes(activeProjectIndex)) {
+        activeProjectIndex = openIndices[0];
+      }
+
+      floatingDock.classList.add('is-visible');
+      floatingDock.setAttribute('aria-hidden', 'false');
+      floatingDock.inert = false;
+      const total = itemsArray.length;
+      if (dockStatusText) {
+        const nextText =
+          openIndices.length === total
+            ? `Mở tất cả (${total})`
+            : `Bài ${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        if (dockStatusText.textContent !== nextText) {
+          dockStatusText.classList.add('is-updating');
+          setTimeout(() => {
+            dockStatusText.textContent = nextText;
+            dockStatusText.classList.remove('is-updating');
+          }, 120);
+        }
+      }
+
+      if (dockPrevBtn) dockPrevBtn.disabled = activeProjectIndex <= 0;
+      if (dockNextBtn) dockNextBtn.disabled = activeProjectIndex >= total - 1;
+    };
+
+    const syncToggleAllButton = () => {
+      syncQuickPills();
+      syncFloatingDock();
+      if (!toggleAllBtn) return;
+      const allOpen = itemsArray.every((item) => item.classList.contains('is-open'));
+      toggleAllBtn.dataset.expanded = String(allOpen);
+      const label = toggleAllBtn.querySelector('.toggle-all-label');
+      if (label) {
+        label.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+      }
+    };
+
+    const scrollToProject = (item) => {
+      const headerHeight = header ? header.offsetHeight : 76;
+      const barHeight = stickyBar ? stickyBar.offsetHeight : 0;
+      const top = item.getBoundingClientRect().top + window.scrollY - headerHeight - barHeight - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
+
+    const openSingleProject = (targetItem, shouldScroll = true) => {
+      const otherOpenItems = itemsArray.filter(
+        (item) => item !== targetItem && item.classList.contains('is-open')
+      );
+      activeProjectIndex = itemsArray.indexOf(targetItem);
+
+      // Đóng gọn các bài khác trước khi tính tọa độ để trang không bị nhảy 2 nhịp
+      if (otherOpenItems.length > 0) {
+        otherOpenItems.forEach((item) => {
+          item.classList.add('is-closing-fast');
+          setProjectState(item, false);
+        });
+        // Ép trình duyệt cập nhật chiều cao sau khi thu bài cũ rồi gỡ cờ
+        void targetItem.offsetHeight;
+        otherOpenItems.forEach((item) => item.classList.remove('is-closing-fast'));
+      }
+
+      setProjectState(targetItem, true);
+      syncToggleAllButton();
+
+      if (shouldScroll) {
+        requestAnimationFrame(() => {
+          const headerHeight = header ? header.offsetHeight : 64;
+          const barHeight = stickyBar ? stickyBar.offsetHeight : 0;
+          const rect = targetItem.getBoundingClientRect();
+          const safeTop = headerHeight + barHeight + 8;
+          if (rect.top < safeTop || rect.top > window.innerHeight * 0.6) {
+            scrollToProject(targetItem);
+          }
+        });
+      }
+    };
+
+    // Các nút trên thanh nổi góc dưới (Bài trước / Thu gọn / Bài tiếp)
+    if (dockPrevBtn) {
+      dockPrevBtn.addEventListener('click', () => {
+        if (activeProjectIndex > 0) {
+          openSingleProject(itemsArray[activeProjectIndex - 1], true);
+        }
+      });
+    }
+
+    if (dockNextBtn) {
+      dockNextBtn.addEventListener('click', () => {
+        if (activeProjectIndex >= 0 && activeProjectIndex < itemsArray.length - 1) {
+          openSingleProject(itemsArray[activeProjectIndex + 1], true);
+        }
+      });
+    }
+
+    if (dockCollapseBtn) {
+      dockCollapseBtn.addEventListener('click', () => {
+        const lastItem = activeProjectIndex >= 0 ? itemsArray[activeProjectIndex] : itemsArray[0];
+        projectItems.forEach((item) => setProjectState(item, false));
+        syncToggleAllButton();
+        if (lastItem) {
+          setTimeout(() => scrollToProject(lastItem), 220);
+        }
+      });
+    }
+
+    // Hiệu ứng đổ bóng nhẹ cho thanh sticky khi cuộn
+    if (stickyBar) {
+      const updateStickyShadow = () => {
+        const headerHeight = header ? header.offsetHeight : 76;
+        stickyBar.classList.toggle('is-stuck', stickyBar.getBoundingClientRect().top <= headerHeight + 2);
+      };
+      updateStickyShadow();
+      window.addEventListener('scroll', updateStickyShadow, { passive: true });
+    }
+
+    // Bấm vào từng bài: nếu đang mở thì đóng; nếu đang đóng thì mở bài đó & tự thu gọn bài khác
+    projectItems.forEach((item) => {
+      const trigger = item.querySelector('.project-trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        if (isOpen) {
+          setProjectState(item, false);
+          syncToggleAllButton();
+        } else {
+          openSingleProject(item, true);
+        }
+      });
+    });
+
+    // Nút Mở rộng tất cả / Thu gọn tất cả
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const isAllOpen = toggleAllBtn.dataset.expanded === 'true';
+        const nextState = !isAllOpen;
+        projectItems.forEach((item) => setProjectState(item, nextState));
+        syncToggleAllButton();
+      });
+    }
+
+    // Nhấn thanh điều hướng nhanh cố định: chuyển thẳng sang bài được chọn, đóng bài cũ & cuộn chuẩn đầu bài
+    quickJumpLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const targetId = link.getAttribute('data-project-jump');
+        const targetItem = targetId ? document.getElementById(targetId) : null;
+        if (targetItem) {
+          openSingleProject(targetItem, true);
+          history.replaceState(null, '', `#${targetId}`);
+        }
+      });
+    });
+
+    // Chặn click nhầm vào các nút PDF khi chưa có file thật (chờ cập nhật)
+    document.querySelectorAll('.pdf-actions .is-placeholder').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        alert('Tài liệu PDF của bài tập này đang được cập nhật.');
+      });
+    });
+
+    // Mở sẵn bài tương ứng nếu đường dẫn có hash (VD: projects.html#project-03)
+    if (window.location.hash) {
+      const hashedItem = document.querySelector(window.location.hash);
+      if (hashedItem && hashedItem.classList.contains('project-item')) {
+        openSingleProject(hashedItem, false);
+      }
+    }
+
+    // Tự động mở toàn bộ 6 bài khi người dùng bấm In / Xuất PDF (Ctrl + P)
+    window.addEventListener('beforeprint', () => {
+      projectItems.forEach((item) => setProjectState(item, true));
+      syncToggleAllButton();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     5. CAROUSEL KÉO NGANG CÁC BƯỚC THỰC HÀNH & LIGHTBOX PHÓNG TO ẢNH
+     -------------------------------------------------------------------------- */
+  const carouselBlocks = document.querySelectorAll('.detail-block-gallery');
+  carouselBlocks.forEach((block) => {
+    const track = block.querySelector('[data-carousel-track]');
+    const prevBtn = block.querySelector('[data-carousel-prev]');
+    const nextBtn = block.querySelector('[data-carousel-next]');
+    const counter = block.querySelector('[data-carousel-counter]');
+    const slides = track ? track.querySelectorAll('.step-slide-card') : [];
+    if (!track || slides.length === 0) return;
+
+    const total = slides.length;
+    let cachedStepWidth = 0;
+
+    const computeStepWidth = () => {
+      const first = slides[0];
+      if (!first) return 368;
+      const gap = parseFloat(getComputedStyle(track).gap) || 18;
+      const w = first.offsetWidth;
+      cachedStepWidth = w > 0 ? w + gap : 368;
+      return cachedStepWidth;
+    };
+
+    const getStepWidth = () => (cachedStepWidth > 0 ? cachedStepWidth : computeStepWidth());
+    window.addEventListener('resize', () => {
+      cachedStepWidth = 0;
+    });
+
+    let counterRaf = null;
+    const updateCounter = () => {
+      if (!counter || counterRaf) return;
+      counterRaf = requestAnimationFrame(() => {
+        counterRaf = null;
+        const stepW = getStepWidth();
+        if (stepW <= 0) return;
+        const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / stepW) + 1));
+        counter.textContent = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      });
+    };
+
+    // Nội suy quán tính bằng requestAnimationFrame giúp lăn con lăn chuột mượt tuyệt đối (không khựng nấc)
+    let wheelTarget = 0;
+    let wheelRaf = null;
+
+    const stopWheelAnimation = () => {
+      if (wheelRaf) {
+        cancelAnimationFrame(wheelRaf);
+        wheelRaf = null;
+      }
+      track.classList.remove('is-wheeling');
+    };
+
+    const animateWheelScroll = () => {
+      const current = track.scrollLeft;
+      const diff = wheelTarget - current;
+
+      if (Math.abs(diff) < 0.6) {
+        track.scrollLeft = wheelTarget;
+        stopWheelAnimation();
+        updateCounter();
+        return;
+      }
+
+      track.scrollLeft = current + diff * 0.16;
+      updateCounter();
+      wheelRaf = requestAnimationFrame(animateWheelScroll);
+    };
+
+    const scrollSmoothTo = (targetX) => {
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      wheelTarget = Math.max(0, Math.min(maxScrollLeft, targetX));
+      track.classList.add('is-wheeling');
+      if (!wheelRaf) {
+        wheelRaf = requestAnimationFrame(animateWheelScroll);
+      }
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const base = wheelRaf ? wheelTarget : track.scrollLeft;
+        scrollSmoothTo(base - getStepWidth());
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const base = wheelRaf ? wheelTarget : track.scrollLeft;
+        scrollSmoothTo(base + getStepWidth());
+      });
+    }
+
+    track.addEventListener('scroll', updateCounter, { passive: true });
+
+    // Lăn con lăn chuột trên dải bước để kéo sang ngang mượt (chạm đầu/cuối tự nhả về cuộn dọc trang)
+    track.addEventListener(
+      'wheel',
+      (event) => {
+        if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+        const maxScrollLeft = track.scrollWidth - track.clientWidth;
+        if (maxScrollLeft <= 1) return;
+
+        const basePos = wheelRaf ? wheelTarget : track.scrollLeft;
+        const goingRight = event.deltaY > 0;
+        const atStart = basePos <= 1 && track.scrollLeft <= 1;
+        const atEnd = basePos >= maxScrollLeft - 1 && track.scrollLeft >= maxScrollLeft - 1;
+
+        if ((goingRight && atEnd) || (!goingRight && atStart)) {
+          stopWheelAnimation();
+          return;
+        }
+
+        event.preventDefault();
+        // Chuẩn hóa tốc độ cho cả chuột nấc rời (Windows) và touchpad
+        const delta =
+          event.deltaMode === 1 ? event.deltaY * 36 : event.deltaMode === 2 ? event.deltaY * 320 : event.deltaY;
+        scrollSmoothTo(basePos + delta * 1.45);
+      },
+      { passive: false }
+    );
+
+    // Hỗ trợ kéo chuột ngang trên máy tính (drag-to-scroll)
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let dragged = false;
+
+    track.addEventListener('mousedown', (event) => {
+      if (event.button !== 0) return;
+      stopWheelAnimation();
+      isDown = true;
+      dragged = false;
+      startX = event.pageX;
+      startScrollLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mousemove', (event) => {
+      if (!isDown) return;
+      const delta = event.pageX - startX;
+      if (Math.abs(delta) > 6) dragged = true;
+      track.scrollLeft = startScrollLeft - delta;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+    });
+
+    // Tránh kích hoạt phóng to ảnh ngay sau khi kéo ngang bằng chuột
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (dragged) {
+          event.preventDefault();
+          event.stopPropagation();
+          dragged = false;
+        }
+      },
+      true
+    );
+  });
+
+  // Lightbox xem ảnh phóng to (hỗ trợ chuyển ảnh trước / tiếp theo trong cùng bài)
+  const lightbox = document.getElementById('imageLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+  const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+  if (lightbox && lightboxImg) {
+    let activeGroup = [];
+    let activeIdx = 0;
+
+    const renderLightboxItem = () => {
+      const btn = activeGroup[activeIdx];
+      if (!btn) return;
+      const src = btn.getAttribute('data-lightbox-src') || '';
+      const title = btn.getAttribute('data-lightbox-title') || 'Ảnh minh họa';
+      const caption = btn.getAttribute('data-lightbox-caption') || '';
+
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      if (lightboxTitle) lightboxTitle.textContent = title;
+      if (lightboxCaption) lightboxCaption.textContent = caption;
+
+      const hasMulti = activeGroup.length > 1;
+      if (lightboxCounter) {
+        lightboxCounter.hidden = !hasMulti;
+        if (hasMulti) {
+          lightboxCounter.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(activeGroup.length).padStart(2, '0')}`;
+        }
+      }
+      if (lightboxPrevBtn) {
+        lightboxPrevBtn.hidden = !hasMulti;
+        lightboxPrevBtn.disabled = activeIdx <= 0;
+      }
+      if (lightboxNextBtn) {
+        lightboxNextBtn.hidden = !hasMulti;
+        lightboxNextBtn.disabled = activeIdx >= activeGroup.length - 1;
+      }
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scope = btn.closest('.detail-block-gallery') || btn.closest('.project-item') || document;
+        activeGroup = Array.from(scope.querySelectorAll('[data-lightbox-src]'));
+        activeIdx = Math.max(0, activeGroup.indexOf(btn));
+        renderLightboxItem();
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (lightboxPrevBtn) {
+      lightboxPrevBtn.addEventListener('click', () => {
+        if (activeIdx > 0) {
+          activeIdx -= 1;
+          renderLightboxItem();
+        }
+      });
+    }
+
+    if (lightboxNextBtn) {
+      lightboxNextBtn.addEventListener('click', () => {
+        if (activeIdx < activeGroup.length - 1) {
+          activeIdx += 1;
+          renderLightboxItem();
+        }
+      });
+    }
+
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') {
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft' && activeIdx > 0) {
+        activeIdx -= 1;
+        renderLightboxItem();
+      } else if (event.key === 'ArrowRight' && activeIdx < activeGroup.length - 1) {
+        activeIdx += 1;
+        renderLightboxItem();
+      }
+    });
+  }
+});
+

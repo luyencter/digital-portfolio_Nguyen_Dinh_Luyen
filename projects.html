@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Nguyễn Đình Luyện — Digital Portfolio | Dự án</title>
+  <meta name="description"
+    content="Trang Dự án Digital Portfolio — Tổng hợp 6 bài tập thành phần học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo" />
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SECTION 01 – HEADER
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-identity" aria-label="Trang chủ Digital Portfolio - Đại học Quốc gia Hà Nội">
+        <img src="assets/images/vnu_logo.png" alt="Logo Đại học Quốc gia Hà Nội (VNU)" class="brand-vnu-logo" width="42"
+          height="42" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-course">NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO</span>
+          <span class="brand-title">DIGITAL PORTFOLIO</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"
+        aria-label="Mở menu điều hướng">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <div class="header-right-group">
+        <nav class="primary-nav" id="primaryNav" aria-label="Điều hướng chính">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Giới thiệu</a>
+            </li>
+            <li class="nav-item">
+              <a href="projects.html" class="nav-link is-active" aria-current="page">Dự án</a>
+            </li>
+            <li class="nav-item">
+              <a href="reflection.html" class="nav-link">Tổng kết</a>
+            </li>
+          </ul>
+        </nav>
+        <span class="milan-crest-badge" title="AC Milan — Rossoneri Edition">
+          <img src="assets/images/logo.png" alt="Logo CLB AC Milan" width="28" height="40" />
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 02 – PAGE HERO (DỰ ÁN HỌC PHẦN)
+         ========================================================= -->
+    <section class="projects-hero" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects-hero-top reveal">
+          <div class="editorial-tag-row">
+            <span class="editorial-kicker">DỰ ÁN HỌC PHẦN</span>
+            <span class="editorial-divider" aria-hidden="true"></span>
+            <span class="editorial-code">ED. 02 · 06 NHIỆM VỤ</span>
+          </div>
+
+          <h1 class="hero-title projects-title" id="projects-heading">
+            Hệ thống bài tập thành phần
+          </h1>
+
+          <p class="hero-lead projects-lead">
+            Tổng hợp <strong>6 bài tập thực hành</strong> từ các chương của học phần
+            <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thanh điều hướng nhanh nằm gọn trong container, không cắt ngang ảnh 2 bên -->
+    <div class="projects-sticky-bar" id="projectsStickyBar" role="region"
+      aria-label="Điều hướng nhanh danh sách bài tập">
+      <div class="container">
+        <div class="projects-toolbar">
+          <nav class="projects-quick-nav" aria-label="Nhảy nhanh tới bài tập">
+            <a href="#project-01" class="quick-pill" data-project-jump="project-01">01 · Tệp &amp; Thư mục</a>
+            <a href="#project-02" class="quick-pill" data-project-jump="project-02">02 · Tìm kiếm</a>
+            <a href="#project-03" class="quick-pill" data-project-jump="project-03">03 · Viết Prompt</a>
+            <a href="#project-04" class="quick-pill" data-project-jump="project-04">04 · Hợp tác nhóm</a>
+            <a href="#project-05" class="quick-pill" data-project-jump="project-05">05 · Sáng tạo AI</a>
+            <a href="#project-06" class="quick-pill" data-project-jump="project-06">06 · Đạo đức AI</a>
+          </nav>
+
+          <button type="button" class="btn btn-secondary btn-compact btn-toggle-all" id="toggleAllProjects"
+            data-expanded="false">
+            <span class="toggle-all-label">Mở rộng tất cả</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 03 – DANH SÁCH 6 BÀI TẬP (ACCORDION CHI TIẾT)
+         ========================================================= -->
+    <section class="section projects-list-section" aria-label="Danh sách 6 bài tập thành phần">
+      <div class="container">
+        <div class="projects-accordion">
+
+          <!-- ==================== BÀI TẬP 01 ==================== -->
+          <article class="project-item reveal" id="project-01">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-01"
+                id="trigger-project-01">
+                <div class="project-trigger-index">
+                  <span class="project-num">01</span>
+                  <span class="project-chapter">Bài tập 1 · Mục 1.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Thao tác cơ bản với tệp tin và thư mục</span>
+                  <p class="project-summary">
+                    12 thao tác quản lý tệp và thư mục trên Windows File Explorer kèm quy tắc đặt tên chuẩn hóa.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-01" role="region" aria-labelledby="trigger-project-01" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Mục tiêu -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / MỤC TIÊU BÀI TẬP</div>
+                    <p class="detail-placeholder-text">
+                      Làm chủ vòng đời quản lý tệp tin và thư mục: thiết lập cấu trúc phân cấp chuẩn hóa không dấu, phân
+                      biệt sao chép (Copy) với di chuyển (Cut) và xử lý an toàn dữ liệu giữa xóa tạm, xóa vĩnh viễn và
+                      khôi phục.
+                    </p>
+                  </div>
+
+                  <!-- 02. Quy trình thực hiện: 12 bước kèm ảnh chụp từ PDF (Kéo sang ngang) -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="step-carousel-header">
+                      <div class="detail-eyebrow">02 / CHI TIẾT 12 BƯỚC THỰC HÀNH</div>
+                      <div class="carousel-controls">
+                        <span class="carousel-counter" data-carousel-counter>01 / 12</span>
+                        <button type="button" class="carousel-nav-btn" data-carousel-prev
+                          aria-label="Xem bước trước đó">←</button>
+                        <button type="button" class="carousel-nav-btn" data-carousel-next
+                          aria-label="Xem bước tiếp theo">→</button>
+                      </div>
+                    </div>
+
+                    <div class="step-carousel-track" data-carousel-track tabindex="0"
+                      aria-label="Danh sách 12 bước thực hành Bài tập 01">
+                      <!-- Bước 01 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-01.jpg"
+                          data-lightbox-title="Bước 01 — Mở File Explorer"
+                          data-lightbox-caption="Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ (Taskbar) để mở trình quản lý tệp tin.">
+                          <span class="step-slide-badge">Bước 01</span>
+                          <img src="assets/project/Bai1/images/step-01.jpg"
+                            alt="Bước 01: Biểu tượng File Explorer trên thanh tác vụ Windows" decoding="async" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Windows + E</span>
+                          <h3 class="step-slide-title">Mở File Explorer</h3>
+                          <p class="step-slide-desc">
+                            Nhấn tổ hợp phím <code>Windows + E</code> hoặc nhấp biểu tượng thư mục màu vàng trên thanh
+                            tác vụ để mở trình quản lý tệp của Windows.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 02 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-02.png"
+                          data-lightbox-title="Bước 02 — Truy cập This PC & thư mục Documents"
+                          data-lightbox-caption="Ở cột điều hướng bên trái, chọn This PC để kiểm tra ổ đĩa lưu trữ và điều hướng vào thư mục Documents làm nơi tạo không gian thực hành.">
+                          <span class="step-slide-badge">Bước 02</span>
+                          <img src="assets/project/Bai1/images/step-02.png"
+                            alt="Bước 02: Chọn This PC và thư mục Documents trong File Explorer" decoding="async" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">This PC → Documents</span>
+                          <h3 class="step-slide-title">Chọn vị trí lưu trữ</h3>
+                          <p class="step-slide-desc">
+                            Tại cột bên trái, mở <strong>This PC</strong> để chọn ổ đĩa dữ liệu hoặc vào thư mục
+                            <code>Documents</code> nhằm lưu trữ tài liệu học tập tập trung.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 03 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-03.png"
+                          data-lightbox-title="Bước 03 — Tạo thư mục gốc ThucHanh_NguyenDinhLuyen"
+                          data-lightbox-caption="Nhấp chuột phải vào vùng trống chọn New → Folder, đặt tên chuẩn không dấu là ThucHanh_NguyenDinhLuyen rồi nhấn Enter.">
+                          <span class="step-slide-badge">Bước 03</span>
+                          <img src="assets/project/Bai1/images/step-03.png"
+                            alt="Bước 03: Tạo mới thư mục ThucHanh_NguyenDinhLuyen trong Documents" decoding="async" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">New → Folder</span>
+                          <h3 class="step-slide-title">Tạo thư mục gốc</h3>
+                          <p class="step-slide-desc">
+                            Chuột phải khoảng trống chọn <strong>New → Folder</strong>, đặt tên là
+                            <code>ThucHanh_NguyenDinhLuyen</code> (viết liền không dấu, rõ chủ sở hữu) rồi nhấn Enter.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 04 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-04.png"
+                          data-lightbox-title="Bước 04 — Truy cập vào thư mục vừa tạo"
+                          data-lightbox-caption="Nhấp đúp vào thư mục ThucHanh_NguyenDinhLuyen để mở không gian làm việc trống, chuẩn bị khởi tạo tệp tin và thư mục con.">
+                          <span class="step-slide-badge">Bước 04</span>
+                          <img src="assets/project/Bai1/images/step-04.png"
+                            alt="Bước 04: Bên trong thư mục ThucHanh_NguyenDinhLuyen" decoding="async" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Double Click</span>
+                          <h3 class="step-slide-title">Mở thư mục vừa tạo</h3>
+                          <p class="step-slide-desc">
+                            Nhấp đúp chuột vào <code>ThucHanh_NguyenDinhLuyen</code> để đi vào bên trong (đường dẫn hiển
+                            thị <code>Documents &gt; ThucHanh_NguyenDinhLuyen</code>).
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 05 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-05.png"
+                          data-lightbox-title="Bước 05 — Tạo tệp tin văn bản GhiChu.txt"
+                          data-lightbox-caption="Nhấp chuột phải vào vùng trống bên trong thư mục, chọn New → Text Document và đặt tên là GhiChu.txt.">
+                          <span class="step-slide-badge">Bước 05</span>
+                          <img src="assets/project/Bai1/images/step-05.png"
+                            alt="Bước 05: Chọn New rồi Text Document để tạo GhiChu.txt" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">New → Text Document</span>
+                          <h3 class="step-slide-title">Tạo tệp tin văn bản</h3>
+                          <p class="step-slide-desc">
+                            Chuột phải khoảng trống chọn <strong>New → Text Document</strong>, đặt tên tệp là
+                            <code>GhiChu.txt</code> rồi nhấn Enter để hoàn tất tạo tệp.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 06 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-06.png"
+                          data-lightbox-title="Bước 06 — Đổi tên thành GhiChuQuanTrong.txt"
+                          data-lightbox-caption="Nhấp chuột phải vào tệp GhiChu.txt, chọn biểu tượng Rename (hoặc phím F2) và đổi tên thành GhiChuQuanTrong.txt.">
+                          <span class="step-slide-badge">Bước 06</span>
+                          <img src="assets/project/Bai1/images/step-06.png"
+                            alt="Bước 06: Menu chuột phải chọn Rename để đổi tên GhiChu.txt" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Rename / F2</span>
+                          <h3 class="step-slide-title">Đổi tên tệp tin</h3>
+                          <p class="step-slide-desc">
+                            Chuột phải vào <code>GhiChu.txt</code> chọn <strong>Rename</strong> và đổi thành
+                            <code>GhiChuQuanTrong.txt</code> để thể hiện rõ tính chất nội dung của tệp.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 07 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-07.png"
+                          data-lightbox-title="Bước 07 — Tạo thư mục con TaiLieu"
+                          data-lightbox-caption="Ngay trong ThucHanh_NguyenDinhLuyen, tạo thêm thư mục con đặt tên là TaiLieu nhằm phân cấp lưu trữ rõ ràng.">
+                          <span class="step-slide-badge">Bước 07</span>
+                          <img src="assets/project/Bai1/images/step-07.png"
+                            alt="Bước 07: Đặt tên thư mục con TaiLieu bên trong thư mục thực hành" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Subfolder</span>
+                          <h3 class="step-slide-title">Tạo thư mục con TaiLieu</h3>
+                          <p class="step-slide-desc">
+                            Trong <code>ThucHanh_NguyenDinhLuyen</code>, chọn <strong>New → Folder</strong> và đặt tên
+                            là <code>TaiLieu</code> để tách riêng nhóm tài liệu con.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 08 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-08.png"
+                          data-lightbox-title="Bước 08 — Sao chép tệp tin (Copy & Paste)"
+                          data-lightbox-caption="Nhấp chuột phải vào GhiChuQuanTrong.txt chọn Copy (Ctrl + C), mở thư mục TaiLieu và chọn Paste (Ctrl + V) để tạo bản sao mà vẫn giữ bản gốc.">
+                          <span class="step-slide-badge">Bước 08</span>
+                          <img src="assets/project/Bai1/images/step-08.png"
+                            alt="Bước 08: Chuột phải chọn Copy để sao chép GhiChuQuanTrong.txt" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Ctrl + C / Ctrl + V</span>
+                          <h3 class="step-slide-title">Sao chép tệp (Copy &amp; Paste)</h3>
+                          <p class="step-slide-desc">
+                            Sao chép <code>GhiChuQuanTrong.txt</code> rồi dán vào <code>TaiLieu</code>. Tệp tồn tại song
+                            song ở cả thư mục cha lẫn thư mục con.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 09 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-09.png"
+                          data-lightbox-title="Bước 09 — Di chuyển tệp tin (Cut & Paste)"
+                          data-lightbox-caption="Tạo mới DiChuyen.txt ở thư mục cha, chọn Cut (Ctrl + X) rồi Paste (Ctrl + V) vào TaiLieu. Tệp biến mất khỏi vị trí cũ và chỉ còn trong TaiLieu.">
+                          <span class="step-slide-badge">Bước 09</span>
+                          <img src="assets/project/Bai1/images/step-09.png"
+                            alt="Bước 09: Kết quả DiChuyen.txt đã được chuyển sang thư mục TaiLieu" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Ctrl + X / Ctrl + V</span>
+                          <h3 class="step-slide-title">Di chuyển tệp (Cut &amp; Paste)</h3>
+                          <p class="step-slide-desc">
+                            Tạo <code>DiChuyen.txt</code>, dùng lệnh <strong>Cut</strong> rồi dán vào
+                            <code>TaiLieu</code>. Tệp rời hẳn khỏi thư mục cha và xuất hiện tại vị trí mới.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 10 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-10.png"
+                          data-lightbox-title="Bước 10 — Xóa tạm tệp tin vào Thùng rác"
+                          data-lightbox-caption="Trong thư mục TaiLieu, nhấp chuột phải vào GhiChuQuanTrong.txt và chọn Delete để chuyển tệp vào Recycle Bin (vẫn có thể khôi phục).">
+                          <span class="step-slide-badge">Bước 10</span>
+                          <img src="assets/project/Bai1/images/step-10.png"
+                            alt="Bước 10: Chọn Delete để xóa GhiChuQuanTrong.txt vào Thùng rác" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Delete → Recycle Bin</span>
+                          <h3 class="step-slide-title">Xóa tệp vào Thùng rác</h3>
+                          <p class="step-slide-desc">
+                            Trong <code>TaiLieu</code>, chuột phải <code>GhiChuQuanTrong.txt</code> chọn
+                            <strong>Delete</strong>. Tệp được đưa tạm vào <em>Recycle Bin</em> để phòng xóa nhầm.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 11 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-11.png"
+                          data-lightbox-title="Bước 11 — Xóa vĩnh viễn tệp tin (Shift + Delete)"
+                          data-lightbox-caption="Chọn DiChuyen.txt, nhấn giữ Shift + Delete và xác nhận Yes trên hộp thoại cảnh báo để xóa vĩnh viễn không đi qua Thùng rác.">
+                          <span class="step-slide-badge">Bước 11</span>
+                          <img src="assets/project/Bai1/images/step-11.png"
+                            alt="Bước 11: Hộp thoại xác nhận xóa vĩnh viễn DiChuyen.txt bằng Shift + Delete"
+                            loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Shift + Delete</span>
+                          <h3 class="step-slide-title">Xóa vĩnh viễn tệp tin</h3>
+                          <p class="step-slide-desc">
+                            Chọn <code>DiChuyen.txt</code>, nhấn <code>Shift + Delete</code> và xác nhận
+                            <strong>Yes</strong> trên cảnh báo để xóa triệt để không qua Thùng rác.
+                          </p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Bước 12 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai1/images/step-12.png"
+                          data-lightbox-title="Bước 12 — Khôi phục tệp từ Thùng rác (Restore)"
+                          data-lightbox-caption="Mở Recycle Bin trên màn hình nền, tìm tệp GhiChuQuanTrong.txt đã xóa ở Bước 10, chuột phải chọn Restore để đưa tệp về đúng vị trí cũ.">
+                          <span class="step-slide-badge">Bước 12</span>
+                          <img src="assets/project/Bai1/images/step-12.png"
+                            alt="Bước 12: Chọn Restore trong Recycle Bin để khôi phục GhiChuQuanTrong.txt"
+                            loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Recycle Bin → Restore</span>
+                          <h3 class="step-slide-title">Khôi phục từ Thùng rác</h3>
+                          <p class="step-slide-desc">
+                            Mở <strong>Recycle Bin</strong>, chuột phải <code>GhiChuQuanTrong.txt</code> chọn
+                            <strong>Restore</strong> để trả tệp về đúng thư mục <code>TaiLieu</code> ban đầu.
+                          </p>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 03. Minh chứng cấu trúc & Nguyên tắc tổ chức dữ liệu -->
+                  <div class="detail-block detail-block-analysis">
+                    <div class="detail-eyebrow">03 / CẤU TRÚC THƯ MỤC &amp; PHÂN TÍCH TỔ CHỨC DỮ LIỆU</div>
+                    <div class="analysis-two-col">
+                      <div class="folder-tree-card" aria-label="Sơ đồ cấu trúc thư mục thực hành">
+                        <div class="folder-tree-header">
+                          <span class="folder-tree-dot" aria-hidden="true"></span>
+                          <span class="folder-tree-path">This PC &gt; Documents</span>
+                        </div>
+                        <pre class="folder-tree-code"><code>ThucHanh_NguyenDinhLuyen/
+├── GhiChuQuanTrong.txt    ← Bản gốc (đổi từ GhiChu.txt)
+└── TaiLieu/
+    ├── GhiChuQuanTrong.txt ← Bản sao (Copy → Delete → Restore)
+    └── [DiChuyen.txt]      ← Đã di chuyển (Cut) &amp; xóa Shift+Del</code></pre>
+                      </div>
+
+                      <div class="principle-mini-list">
+                        <div class="principle-mini-item">
+                          <strong>Quy tắc đặt tên nhất quán:</strong> Kết hợp <code>PascalCase</code> + dấu gạch dưới
+                          (<code>ThucHanh_NguyenDinhLuyen</code>), không dấu tiếng Việt và không khoảng trắng giúp tránh
+                          lỗi mã hóa đường dẫn khi đồng bộ đám mây hoặc chia sẻ đa nền tảng.
+                        </div>
+                        <div class="principle-mini-item">
+                          <strong>An toàn dữ liệu:</strong> Phân biệt rõ <code>Copy</code> vs <code>Cut</code> và ưu
+                          tiên <code>Delete</code> thông thường để có lớp bảo vệ từ Recycle Bin; chỉ dùng
+                          <code>Shift + Delete</code> khi chắc chắn không cần khôi phục.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 04. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài tập 1 — Thao tác cơ bản với tệp tin và thư mục</h3>
+                        <p class="pdf-meta">16 trang · 1,5 MB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/Bai1/Bài tập 1 Thao tác cơ bản với tệp tin và thư mục.pdf"
+                          class="btn btn-primary btn-compact" target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/Bai1/Bài tập 1 Thao tác cơ bản với tệp tin và thư mục.pdf"
+                          class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BÀI TẬP 02 ==================== -->
+          <article class="project-item reveal" id="project-02">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-02"
+                id="trigger-project-02">
+                <div class="project-trigger-index">
+                  <span class="project-num">02</span>
+                  <span class="project-chapter">Bài tập 2 · Mục 2.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Tìm kiếm và đánh giá thông tin học thuật</span>
+                  <p class="project-summary">
+                    Truy vấn 11 tài liệu học thuật bằng 5 toán tử nâng cao, chấm điểm độ tin cậy và đề xuất quy trình
+                    kiểm chứng 4 bước.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-02" role="region" aria-labelledby="trigger-project-02" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Chủ đề, phạm vi & mục tiêu -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / CHỦ ĐỀ &amp; MỤC TIÊU</div>
+                    <p class="detail-placeholder-text">
+                      <strong>Chủ đề: Đánh giá độ tin cậy của thông tin do AI tạo sinh cung cấp trong học tập đại học (2022–2026).</strong>
+                      Phân tích nguy cơ “ảo giác” (<em>hallucination</em>) khi dùng AI tra cứu, thẩm định 11 nguồn học
+                      thuật theo chuẩn Quản lý thông tin và xây dựng quy trình kiểm chứng 4 bước.
+                    </p>
+                    <div class="stat-strip" aria-label="Chỉ số tổng quan Bài tập 02">
+                      <div class="stat-chip"><strong>11</strong><span>Tài liệu</span></div>
+                      <div class="stat-chip"><strong>7</strong><span>Bài báo khoa học</span></div>
+                      <div class="stat-chip"><strong>5 toán tử</strong><span>Google Search</span></div>
+                      <div class="stat-chip"><strong>25 điểm</strong><span>Thang T/X/P/C/M</span></div>
+                    </div>
+                  </div>
+
+                  <!-- 02. Chiến lược tìm kiếm & Quy trình kiểm chứng -->
+                  <div class="detail-block detail-block-analysis">
+                    <div class="detail-eyebrow">02 / CHIẾN LƯỢC TÌM KIẾM &amp; QUY TRÌNH KIỂM CHỨNG</div>
+                    <div class="analysis-two-col">
+                      <!-- Cột trái: Chiến lược truy vấn & Hệ thống nguồn -->
+                      <div class="research-card">
+                        <h3 class="research-card-title">Chiến lược truy vấn &amp; Nguồn tra cứu</h3>
+                        <p class="research-card-desc">
+                          Kết hợp cụm từ khóa chính xác trong ngoặc kép <code>""</code>, toán tử <code>AND</code> /
+                          <code>OR</code>, lọc theo năm <code>2022–2026</code> và đối chiếu <code>DOI/ISBN</code> trực
+                          tiếp tại trang tạp chí hoặc nhà xuất bản (không coi công cụ tìm kiếm là cơ quan xuất bản):
+                        </p>
+                        <div class="query-chips">
+                          <code>"generative AI higher education reliability"</code>
+                          <code>"ChatGPT fabricated references"</code>
+                          <code>"AI hallucination academic citations"</code>
+                          <code>"information literacy higher education"</code>
+                        </div>
+                        <ul class="source-channel-list">
+                          <li><strong>CSDL học thuật:</strong> Google Scholar, OpenAlex, PubMed Central / PubMed.</li>
+                          <li><strong>Tạp chí khoa học:</strong> Scientific Reports, Discover Education, IJER, Computers,
+                            IJETHE, Simulation in Healthcare, Data.</li>
+                          <li><strong>Sách &amp; Chuẩn mở:</strong> Johns Hopkins Univ. Press (2025), UNESCO (2023),
+                            ACRL (2016/2026), NIST AI RMF 1.0 (2023).</li>
+                        </ul>
+                      </div>
+
+                      <!-- Cột phải: Bằng chứng thực nghiệm & Quy trình 4 bước -->
+                      <div class="research-card">
+                        <h3 class="research-card-title">Đối chiếu thực nghiệm &amp; Quy trình kiểm chứng 4 bước</h3>
+                        <p class="research-card-desc">
+                          Bằng chứng từ Walters &amp; Wilder (2023, thử nghiệm 636 tham chiếu), Franzoni Velázquez et al.
+                          (2024, ghi nhận 52% trong 50 trích dẫn không có thật) và Cheng et al. (2025, đối chiếu 303 tài
+                          liệu) khẳng định AI không thể tự xác thực nguồn học thuật.
+                        </p>
+                        <ol class="verify-steps">
+                          <li><strong>Bước 1:</strong> Coi câu trả lời của AI là gợi ý ban đầu, không mặc định đúng.</li>
+                          <li><strong>Bước 2:</strong> Tra lại tác giả, nhan đề, DOI/ISBN tại nhà xuất bản hoặc CSDL học
+                            thuật.</li>
+                          <li><strong>Bước 3:</strong> Đọc tóm tắt/phương pháp từ nguồn gốc, đối chiếu ít nhất 2 nguồn
+                            độc lập.</li>
+                          <li><strong>Bước 4:</strong> Ghi rõ nguồn đã sử dụng theo chuẩn trích dẫn và tự chịu trách
+                            nhiệm.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 02b. Minh chứng truy vấn bằng trên 4 toán tử nâng cao -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="eval-table-header">
+                      <div class="detail-eyebrow">02B / MINH CHỨNG TRUY VẤN BẰNG 5 TOÁN TỬ NÂNG CAO</div>
+                      <p class="eval-legend">
+                        Kết hợp linh hoạt <code>""</code> · <code>AND / OR</code> · <code>site:</code> ·
+                        <code>filetype:pdf</code> · <code>intitle:</code>
+                      </p>
+                    </div>
+
+                    <div class="operator-proof-grid">
+                      <figure class="proof-card">
+                        <button type="button" class="proof-media-btn"
+                          data-lightbox-src="assets/project/Bai2/images/search-01-policy-pdf.png"
+                          data-lightbox-title="Hình 1 — Truy vấn tài liệu chuẩn mở & chính sách (5 toán tử)"
+                          data-lightbox-caption='Câu lệnh: "generative AI" AND "education" (site:unesco.org OR site:ala.org OR site:nist.gov) filetype:pdf — Trả về toàn bộ văn bản PDF chính thức từ UNESCO Digital Library, loại bỏ tin tức thứ cấp.'>
+                          <span class="step-slide-badge">5 toán tử</span>
+                          <img src="assets/project/Bai2/images/search-01-policy-pdf.png"
+                            alt="Kết quả Google Search lọc PDF từ unesco.org, ala.org, nist.gov" loading="lazy" />
+                        </button>
+                        <figcaption class="proof-body">
+                          <code class="proof-query">"generative AI" AND "education" (site:unesco.org OR site:ala.org OR site:nist.gov) filetype:pdf</code>
+                          <p class="proof-note">Lọc trực tiếp tài liệu PDF chính thức từ UNESCO Digital Library, loại bỏ
+                            hoàn toàn các bài blog/tin tức thứ cấp.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="proof-card">
+                        <button type="button" class="proof-media-btn"
+                          data-lightbox-src="assets/project/Bai2/images/search-02-hallucination-pdf.png"
+                          data-lightbox-title="Hình 2 — Truy vấn bài báo khoa học về ảo giác trích dẫn (5 toán tử)"
+                          data-lightbox-caption='Câu lệnh: ("AI hallucination" OR "fabricated references") AND intitle:ChatGPT filetype:pdf — Thu được trực tiếp các bài báo khoa học bản PDF trên tạp chí chuyên ngành (Journal of Cardiac Failure, Cureus, Aalborg Univ...).'>
+                          <span class="step-slide-badge">5 toán tử</span>
+                          <img src="assets/project/Bai2/images/search-02-hallucination-pdf.png"
+                            alt="Kết quả Google Search bài báo khoa học PDF về ChatGPT fabricated references"
+                            loading="lazy" />
+                        </button>
+                        <figcaption class="proof-body">
+                          <code class="proof-query">("AI hallucination" OR "fabricated references") AND intitle:ChatGPT filetype:pdf</code>
+                          <p class="proof-note">Truy xuất thẳng các bài báo khoa học bản PDF có từ khóa trọng tâm nằm
+                            ngay trong nhan đề (<em>Journal of Cardiac Failure, Cureus, Aalborg Univ...</em>).</p>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 03. Bảng tổng hợp & Xếp hạng 11 tài liệu -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="eval-table-header">
+                      <div class="detail-eyebrow">03 / BẢNG TỔNG HỢP &amp; XẾP HẠNG ĐỘ TIN CẬY 11 TÀI LIỆU</div>
+                      <p class="eval-legend">
+                        Thang tự xây dựng (1–5đ/tiêu chí): <strong>T</strong> Tác giả · <strong>X</strong> Xuất bản &amp;
+                        phản biện · <strong>P</strong> Phương pháp · <strong>C</strong> Truy vết DOI/ISBN ·
+                        <strong>M</strong> Cập nhật
+                      </p>
+                    </div>
+
+                    <div class="eval-table-wrap">
+                      <table class="eval-table">
+                        <thead>
+                          <tr>
+                            <th>Mã</th>
+                            <th>Nguồn (năm)</th>
+                            <th>Loại</th>
+                            <th>T/X/P/C/M</th>
+                            <th>Điểm</th>
+                            <th>Điểm mạnh &amp; Giới hạn</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="eval-code">S2</td>
+                            <td><strong>Franzoni Velázquez et al. (2024)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/5/5/5</td>
+                            <td><span class="score-pill is-top">25/25</span></td>
+                            <td>Đánh giá 50 trích dẫn &amp; bài tập của 66 SV; trực tiếp nhưng mẫu và prompt còn hẹp.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S3</td>
+                            <td><strong>Cheng et al. (2025)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/5/5/5</td>
+                            <td><span class="score-pill is-top">25/25</span></td>
+                            <td>Đối chiếu 303 tài liệu và mức liên quan; chuyên ngành mô phỏng y khoa nên khó khái quát
+                              mọi môn.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S1</td>
+                            <td><strong>Walters &amp; Wilder (2023)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/5/5/4</td>
+                            <td><span class="score-pill">24/25</span></td>
+                            <td>Thử nghiệm 636 tài liệu dẫn nguồn, đối chiếu thực tế trực tiếp; giới hạn GPT-3.5/4 đời
+                              2023.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S4</td>
+                            <td><strong>Baig &amp; Yadegaridehkordi (2024)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/4/5/5</td>
+                            <td><span class="score-pill">24/25</span></td>
+                            <td>Tổng quan hệ thống giáo dục ĐH phạm vi rộng; không đo riêng tỷ lệ thông tin sai.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S7</td>
+                            <td><strong>Picazo-Sanchez &amp; Ortiz-Martin (2026)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/4/5/5/5</td>
+                            <td><span class="score-pill">24/25</span></td>
+                            <td>Phân tích khối lượng lớn tham chiếu công bố; gắn liêm chính học thuật nhưng không quy
+                              lỗi hoàn toàn cho AI.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S5</td>
+                            <td><strong>Labadze et al. (2023)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/4/5/4</td>
+                            <td><span class="score-pill">23/25</span></td>
+                            <td>Tổng quan hệ thống chatbot giáo dục; phù hợp bối cảnh nhưng là nghiên cứu giai đoạn sớm.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S6</td>
+                            <td><strong>Montenegro-Rueda et al. (2023)</strong></td>
+                            <td>Báo khoa học</td>
+                            <td class="eval-mono">5/5/4/5/4</td>
+                            <td><span class="score-pill">23/25</span></td>
+                            <td>Tổng quan từ 3 CSDL phản ánh lợi ích/rủi ro; hạn chế vì giai đoạn đầu của ChatGPT.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S8</td>
+                            <td><strong>Bowen &amp; Watson (2025)</strong></td>
+                            <td>Sách chuyên khảo</td>
+                            <td class="eval-mono">5/5/3/5/5</td>
+                            <td><span class="score-pill">23/25</span></td>
+                            <td>NXB đại học uy tín, nhiều hướng dẫn thực tiễn; không phải thử nghiệm có đối chứng.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S10</td>
+                            <td><strong>ACRL (2016; cập nhật 2026)</strong></td>
+                            <td>Khung chuyên môn</td>
+                            <td class="eval-mono">5/5/3/5/5</td>
+                            <td><span class="score-pill">23/25</span></td>
+                            <td>Tiêu chuẩn năng lực thông tin giúp kiểm chứng; áp dụng rộng, không riêng AI.</td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S9</td>
+                            <td><strong>Miao &amp; Holmes / UNESCO (2023)</strong></td>
+                            <td>Nguồn mở</td>
+                            <td class="eval-mono">5/5/3/5/4</td>
+                            <td><span class="score-pill">22/25</span></td>
+                            <td>Hướng dẫn chính sách nhân bản, tổ chức uy tín; không đo trực tiếp độ chính xác chatbot.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="eval-code">S11</td>
+                            <td><strong>NIST AI RMF 1.0 (2023)</strong></td>
+                            <td>Chuẩn kỹ thuật</td>
+                            <td class="eval-mono">5/5/3/5/4</td>
+                            <td><span class="score-pill">22/25</span></td>
+                            <td>Khung quản lý rủi ro đáng tin cậy; thiên về quản trị tổ chức hơn thực hành sinh viên.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- 04. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài 2 — Tìm kiếm và đánh giá thông tin học thuật</h3>
+                        <p class="pdf-meta">7 trang · 704 KB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/Bai2/Bài 2 Tìm kiếm và đánh giá thông tin học thuật.pdf"
+                          class="btn btn-primary btn-compact" target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/Bai2/Bài 2 Tìm kiếm và đánh giá thông tin học thuật.pdf"
+                          class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BÀI TẬP 03 ==================== -->
+          <article class="project-item reveal" id="project-03">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-03"
+                id="trigger-project-03">
+                <div class="project-trigger-index">
+                  <span class="project-num">03</span>
+                  <span class="project-chapter">Bài tập 2 · Mục 3.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Viết Prompt hiệu quả cho các tác vụ học tập</span>
+                  <p class="project-summary">
+                    Thiết kế 9 phiên bản Prompt cho 3 tác vụ học tập, thử nghiệm đối chiếu trên Gemini và phân tích cơ
+                    chế phản hồi của AI.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-03" role="region" aria-labelledby="trigger-project-03" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Mục tiêu & Quy mô -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / MỤC TIÊU &amp; QUY MÔ THỰC HÀNH</div>
+                    <p class="detail-placeholder-text">
+                      Vận dụng có hệ thống các kỹ thuật Prompt Engineering để nâng cấp chất lượng đầu ra AI trên 3 tác
+                      vụ học tập điển hình, đánh giá công bằng giữa 3 cấp độ câu lệnh và rút ra quy trình thiết kế
+                      Prompt kiểm chứng được.
+                    </p>
+                    <div class="stat-strip" aria-label="Chỉ số tổng quan Bài tập 03">
+                      <div class="stat-chip"><strong>3</strong><span>Tác vụ học tập</span></div>
+                      <div class="stat-chip"><strong>9</strong><span>Phiên bản Prompt</span></div>
+                      <div class="stat-chip"><strong>7</strong><span>Kỹ thuật Prompting</span></div>
+                      <div class="stat-chip"><strong>5 bước</strong><span>Quy trình đề xuất</span></div>
+                    </div>
+                  </div>
+
+                  <!-- 02. So sánh 3 cấp độ Prompt & Kết quả thử nghiệm -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">02 / SO SÁNH 3 CẤP ĐỘ PROMPT (THỬ NGHIỆM TRÊN GEMINI)</div>
+                    <div class="prompt-tier-grid">
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Cấp độ 1 · Cơ bản</span>
+                        <h3 class="tier-title">Yêu cầu trực tiếp, ngắn gọn</h3>
+                        <blockquote class="tier-quote">“Hãy tóm tắt bài báo khoa học ... dựa trên tài liệu tôi cung cấp.”</blockquote>
+                        <p class="tier-desc">
+                          <strong>Kết quả:</strong> Nhanh gọn, AI tự chia mục nhưng khó kiểm soát độ dài, sơ đồ văn bản
+                          lỗi bố cục và chưa có tiêu chí chọn lọc thông tin.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Cấp độ 2 · Cải tiến</span>
+                        <h3 class="tier-title">Có cấu trúc &amp; ràng buộc nguồn</h3>
+                        <blockquote class="tier-quote">Chia đúng 4 mục học thuật (300–400 từ), không bổ sung thông tin ngoài tài liệu.</blockquote>
+                        <p class="tier-desc">
+                          <strong>Kết quả:</strong> Cân bằng tốt nhất giữa độ dài yêu cầu và tính hữu ích; trình bày
+                          đúng 4 phần, hệ thống hóa khung <em>Scoping review</em> rõ ràng.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card is-highlight">
+                        <span class="tier-badge">Cấp độ 3 · Nâng cao</span>
+                        <h3 class="tier-title">Đóng vai, phân rã bước &amp; tự kiểm tra</h3>
+                        <blockquote class="tier-quote">Role Prompting + Task Decomposition (4 bước) + Few-shot + Self-checking.</blockquote>
+                        <p class="tier-desc">
+                          <strong>Kết quả:</strong> Phân tích sâu 5 mục, bổ sung mục <em>“Những thông tin chưa được tài
+                            liệu làm rõ”</em> giúp người học nhận diện giới hạn dữ liệu.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="ai-insight-box">
+                      <strong>Phát hiện phản biện về cơ chế AI:</strong> Cả 3 prompt đều ghi tên bài báo khác với nhan
+                      đề thực tế tại đường link đầu vào, nhưng ngay cả với <em>Prompt nâng cao</em>, Gemini vẫn âm thầm
+                      xử lý tài liệu theo link mà không chủ động cảnh báo sự không nhất quán. Điều này chứng minh
+                      <strong>tuân thủ cấu trúc không đồng nghĩa với kiểm chứng sự thật</strong> — người học vẫn phải tự
+                      đối chiếu nguồn gốc.
+                    </div>
+                  </div>
+
+                  <!-- 02B. Minh chứng đầu ra thực tế trên Gemini -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">02B / MINH CHỨNG ĐẦU RA THỰC TẾ TRÊN GEMINI (TÁC VỤ 1)</div>
+                    <div class="prompt-proof-grid">
+                      <figure class="proof-card">
+                        <button type="button" class="proof-media-btn proof-media-tall"
+                          data-lightbox-src="assets/project/Bai3/images/prompt-01-co-ban.png"
+                          data-lightbox-title="Hình 1 — Đầu ra Prompt cơ bản trên Gemini"
+                          data-lightbox-caption="Tóm tắt bài báo khoa học dạng gạch đầu dòng tự do, chưa kiểm soát cấu trúc mục và độ dài.">
+                          <span class="step-slide-badge">Cơ bản</span>
+                          <img src="assets/project/Bai3/images/prompt-01-co-ban.png"
+                            alt="Đầu ra Prompt cơ bản trên Gemini" loading="lazy" />
+                        </button>
+                        <figcaption class="proof-body">
+                          <strong class="proof-title">Prompt cơ bản</strong>
+                          <p class="proof-note">Tóm tắt dạng gạch đầu dòng tự do, chưa kiểm soát cấu trúc mục.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="proof-card">
+                        <button type="button" class="proof-media-btn proof-media-tall"
+                          data-lightbox-src="assets/project/Bai3/images/prompt-02-cai-tien.png"
+                          data-lightbox-title="Hình 2 — Đầu ra Prompt cải tiến trên Gemini"
+                          data-lightbox-caption="Trình bày đúng 4 mục học thuật theo yêu cầu: Vấn đề & mục tiêu, Đối tượng & phương pháp, Luận điểm & kết quả, Kết luận.">
+                          <span class="step-slide-badge">Cải tiến</span>
+                          <img src="assets/project/Bai3/images/prompt-02-cai-tien.png"
+                            alt="Đầu ra Prompt cải tiến trên Gemini" loading="lazy" />
+                        </button>
+                        <figcaption class="proof-body">
+                          <strong class="proof-title">Prompt cải tiến</strong>
+                          <p class="proof-note">Chia đúng 4 mục học thuật rõ ràng, bám sát cấu trúc yêu cầu.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="proof-card is-highlight">
+                        <button type="button" class="proof-media-btn proof-media-tall"
+                          data-lightbox-src="assets/project/Bai3/images/prompt-03-nang-cao.png"
+                          data-lightbox-title="Hình 3 — Đầu ra Prompt nâng cao trên Gemini"
+                          data-lightbox-caption="Phân tích sâu theo chuẩn nghiên cứu (tách Lý luận & Thực tiễn PLS-SEM, chỉ rõ giới hạn bài báo không đặt câu hỏi nghi vấn và đo độ lệch năng lực).">
+                          <span class="step-slide-badge">Nâng cao</span>
+                          <img src="assets/project/Bai3/images/prompt-03-nang-cao.png"
+                            alt="Đầu ra Prompt nâng cao trên Gemini" loading="lazy" />
+                        </button>
+                        <figcaption class="proof-body">
+                          <strong class="proof-title">Prompt nâng cao</strong>
+                          <p class="proof-note">Phân tích sâu theo chuẩn nghiên cứu (PLS-SEM) và chỉ rõ giới hạn tài liệu.</p>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 03. 3 tác vụ học tập & Quy trình 5 bước -->
+                  <div class="detail-block detail-block-analysis">
+                    <div class="detail-eyebrow">03 / 3 TÁC VỤ TRIỂN KHAI &amp; QUY TRÌNH VIẾT PROMPT 5 BƯỚC</div>
+                    <div class="analysis-two-col">
+                      <div class="research-card">
+                        <h3 class="research-card-title">3 tác vụ xây dựng bộ Prompt</h3>
+                        <ul class="source-channel-list">
+                          <li><strong>Tác vụ 1 — Tóm tắt tài liệu học thuật:</strong> Phân tích bài báo về năng lực số
+                            sinh viên, kiểm soát nguồn và nhận diện khoảng trống dữ liệu.</li>
+                          <li><strong>Tác vụ 2 — Giải thích khái niệm phức tạp:</strong> Giải thích <em>Subnet Mask &amp;
+                              CIDR /24</em> cho người mới học TCP/IP từ ví dụ đời sống đến tính toán IPv4.</li>
+                          <li><strong>Tác vụ 3 — Tạo bộ câu hỏi ôn tập:</strong> Thiết kế 10 câu trắc nghiệm lệnh Linux
+                            (<code>ls, cd, mkdir, cp, mv, rm, find, grep</code>) phân hóa 3 mức nhận thức.</li>
+                        </ul>
+                      </div>
+
+                      <div class="research-card">
+                        <h3 class="research-card-title">Quy trình viết Prompt 5 bước</h3>
+                        <ol class="verify-steps">
+                          <li><strong>Xác định mục tiêu:</strong> Làm rõ nhiệm vụ và kết quả học tập mong muốn.</li>
+                          <li><strong>Cung cấp ngữ cảnh:</strong> Nêu tài liệu gốc, đối tượng, trình độ và phạm vi.</li>
+                          <li><strong>Thiết kế yêu cầu:</strong> Chia nhỏ theo bước và kèm ví dụ mẫu (Few-shot).</li>
+                          <li><strong>Thiết lập tiêu chuẩn:</strong> Quy định cấu trúc, độ dài và giới hạn nguồn.</li>
+                          <li><strong>Kiểm chứng &amp; cải tiến:</strong> Đối chiếu nguồn gốc và tinh chỉnh theo vòng lặp.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 04. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài 3 — Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                        <p class="pdf-meta">28 trang · 3,1 MB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/Bai3/Bài 3 Viết Prompt hiệu quả cho các tác vụ học tập.pdf"
+                          class="btn btn-primary btn-compact" target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/Bai3/Bài 3 Viết Prompt hiệu quả cho các tác vụ học tập.pdf"
+                          class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BÀI TẬP 04 ==================== -->
+          <article class="project-item reveal" id="project-04">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-04"
+                id="trigger-project-04">
+                <div class="project-trigger-index">
+                  <span class="project-num">04</span>
+                  <span class="project-chapter">Bài tập 3 · Mục 4.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</span>
+                  <p class="project-summary">
+                    Phối hợp dự án Nhóm 21 (Dự đoán GPA bằng AI/ML) trên hệ sinh thái Trello, Slack và Google Workspace
+                    kèm 8 minh chứng thực tế.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-04" role="region" aria-labelledby="trigger-project-04" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Tổng quan dự án & Vai trò -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / TỔNG QUAN DỰ ÁN &amp; VAI TRÒ CÁ NHÂN</div>
+                    <p class="detail-placeholder-text">
+                      <strong>Dự án Nhóm 21 (QHX 4):</strong> Thu thập khảo sát 50–100 sinh viên về thói quen sinh hoạt
+                      để xây dựng mô hình AI/Machine Learning dự đoán điểm GPA. Đảm nhiệm vai trò
+                      <strong>Phân tích dữ liệu &amp; Huấn luyện mô hình</strong> (làm sạch dữ liệu, chạy Orange Data
+                      Mining / Google Colab) và điều phối tiến độ trên hệ sinh thái 3 công cụ hiệp đồng.
+                    </p>
+                    <div class="stat-strip" aria-label="Chỉ số tổng quan Bài tập 04">
+                      <div class="stat-chip"><strong>Nhóm 21</strong><span>Lớp QHX 4</span></div>
+                      <div class="stat-chip"><strong>3 công cụ</strong><span>Trello · Slack · Drive</span></div>
+                      <div class="stat-chip"><strong>8</strong><span>Minh chứng thực tế</span></div>
+                      <div class="stat-chip"><strong>3 thách thức</strong><span>Giải pháp tối ưu</span></div>
+                    </div>
+                  </div>
+
+                  <!-- 02. Hệ sinh thái 3 công cụ hiệp đồng -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">02 / HỆ SINH THÁI 3 CÔNG CỤ HIỆP ĐỒNG</div>
+                    <div class="prompt-tier-grid">
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Trello · Kanban</span>
+                        <h3 class="tier-title">Quản lý tác vụ &amp; tiến độ</h3>
+                        <p class="tier-desc">
+                          Số hóa kế hoạch theo 4 cột mốc ngày, chuẩn hóa hồ sơ cá nhân và cấu trúc thẻ đầy đủ
+                          <strong>Assignee</strong>, <strong>Deadline</strong>, <strong>Labels</strong> mã màu cùng
+                          <strong>Checklist</strong> đo tiến độ % theo thời gian thực.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Slack · #nhom-21</span>
+                        <h3 class="tier-title">Giao tiếp nhóm chuyên sâu</h3>
+                        <p class="tier-desc">
+                          Tách biệt không gian học tập tại kênh <code>#nhom-21</code>, dùng <strong>Reply in
+                            thread</strong> để gom thảo luận chuyên môn chống trôi tin và <code>@channel</code> /
+                          <code>@mention</code> để đôn đốc đúng người.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card is-highlight">
+                        <span class="tier-badge">Google Workspace</span>
+                        <h3 class="tier-title">Lưu trữ &amp; đồng soạn thảo</h3>
+                        <p class="tier-desc">
+                          Phân cấp thư mục Drive 2 tầng (<code>Nhóm 21 - QHX 4</code> → tài liệu cá nhân), chuẩn hóa tên
+                          tệp, thiết lập <strong>Access Control</strong>, trao đổi qua <strong>Comment</strong> và bảo vệ
+                          bằng <strong>Version History</strong>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 02B. Nhật ký 8 minh chứng thực tế (Kéo ngang mượt + Lightbox) -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="step-carousel-header">
+                      <div class="detail-eyebrow">03 / NHẬT KÝ 8 MINH CHỨNG SỬ DỤNG CÔNG CỤ</div>
+                      <div class="carousel-controls">
+                        <span class="carousel-counter" data-carousel-counter>01 / 08</span>
+                        <button type="button" class="carousel-nav-btn" data-carousel-prev
+                          aria-label="Xem minh chứng trước">←</button>
+                        <button type="button" class="carousel-nav-btn" data-carousel-next
+                          aria-label="Xem minh chứng tiếp theo">→</button>
+                      </div>
+                    </div>
+
+                    <div class="step-carousel-track" data-carousel-track tabindex="0"
+                      aria-label="Danh sách 8 minh chứng Bài tập 04">
+                      <!-- Minh chứng 01 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-01.png"
+                          data-lightbox-title="Hình 1 — Hồ sơ cá nhân & Bảng Kanban Trello"
+                          data-lightbox-caption="Thiết lập tài khoản Nguyễn Đình Luyện (SV USSH) đồng bộ định danh cùng bảng Kanban chia 4 cột mốc tiến độ hoàn thành 100%.">
+                          <span class="step-slide-badge">Hình 01</span>
+                          <img src="assets/project/Bai4/images/proof-01.png"
+                            alt="Bảng Kanban Trello và hồ sơ cá nhân Nguyễn Đình Luyện" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Trello · Kanban</span>
+                          <h3 class="step-slide-title">Hồ sơ &amp; Bảng tiến độ</h3>
+                          <p class="step-slide-desc">Chuẩn hóa tài khoản cá nhân và bố trí 4 cột mốc công việc trực quan
+                            từ thu thập dữ liệu đến viết báo cáo.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 02 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-02.png"
+                          data-lightbox-title="Hình 2 — Gán Assignee & Deadline trên thẻ công việc"
+                          data-lightbox-caption="Thẻ Thiết kế và thu thập dữ liệu gắn thành viên phụ trách (Assignee), nhãn Khảo sát/Thu thập, hạn chót 22:00 10/11 và bình luận trao đổi.">
+                          <span class="step-slide-badge">Hình 02</span>
+                          <img src="assets/project/Bai4/images/proof-02.png"
+                            alt="Thẻ Trello gán thành viên và deadline hoàn tất" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Assignee &amp; Deadline</span>
+                          <h3 class="step-slide-title">Giao việc &amp; Hạn chót</h3>
+                          <p class="step-slide-desc">Gắn đích danh thành viên phụ trách, hạn hoàn thành cụ thể và theo
+                            dõi trạng thái hoàn tất 100%.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 03 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-03.png"
+                          data-lightbox-title="Hình 3 — Checklist 5 bước & Nhãn màu trên Trello"
+                          data-lightbox-caption="Thẻ Làm sạch và mã hóa dữ liệu khảo sát sử dụng nhãn màu tím (Lọc thông tin) và Checklist 5 bước chi tiết đạt tiến độ 100%.">
+                          <span class="step-slide-badge">Hình 03</span>
+                          <img src="assets/project/Bai4/images/proof-03.png"
+                            alt="Thẻ Trello dùng Checklist 5 bước và Nhãn màu" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Checklist &amp; Labels</span>
+                          <h3 class="step-slide-title">Chia nhỏ quy trình dữ liệu</h3>
+                          <p class="step-slide-desc">Dùng Checklist 5 bước lọc dữ liệu vô lý, xóa trùng, mã hóa biến và
+                            nhãn màu phân loại công việc.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 04 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-04.png"
+                          data-lightbox-title="Hình 4 — Thẻ Phân tích và huấn luyện mô hình AI"
+                          data-lightbox-caption="Thẻ tác vụ chuyên môn phân tích dữ liệu GPA với mô tả phương pháp (Orange Data Mining / Python Google Colab), nhãn Phân tích & Training.">
+                          <span class="step-slide-badge">Hình 04</span>
+                          <img src="assets/project/Bai4/images/proof-04.png"
+                            alt="Thẻ Phân tích và huấn luyện mô hình trên Trello" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Phân tích · Training</span>
+                          <h3 class="step-slide-title">Tác vụ huấn luyện mô hình</h3>
+                          <p class="step-slide-desc">Cập nhật chi tiết phương pháp chọn công cụ AI (Orange / Colab) và
+                            tiến độ trực tiếp trên thẻ.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 05 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-05.png"
+                          data-lightbox-title="Hình 5 — Thảo luận theo luồng (Thread) trên Slack"
+                          data-lightbox-caption="Sử dụng kênh #nhom-21 và tính năng Reply in thread để chốt ý tưởng khảo sát 50–100 sinh viên dự đoán GPA và đồng bộ lên Trello.">
+                          <span class="step-slide-badge">Hình 05</span>
+                          <img src="assets/project/Bai4/images/proof-05.png"
+                            alt="Thảo luận theo luồng Thread trên Slack #nhom-21" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Slack · Thread</span>
+                          <h3 class="step-slide-title">Thảo luận luồng #nhom-21</h3>
+                          <p class="step-slide-desc">Gom thảo luận chốt ý tưởng khảo sát vào Thread riêng giúp kênh
+                            chung gọn gàng, dễ tra cứu lại.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 06 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-06.png"
+                          data-lightbox-title="Hình 6 — Điều phối đa nền tảng bằng @mention trên Slack"
+                          data-lightbox-caption="Dùng @channel chia sẻ trực tiếp đường dẫn bảng Trello tiến độ của nhóm và tag thành viên nhận việc ngay trong kênh #nhom-21.">
+                          <span class="step-slide-badge">Hình 06</span>
+                          <img src="assets/project/Bai4/images/proof-06.png"
+                            alt="Chia sẻ link Trello và dùng @channel trên Slack" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">@channel &amp; @mention</span>
+                          <h3 class="step-slide-title">Điều phối đa nền tảng</h3>
+                          <p class="step-slide-desc">Tag đích danh thành viên và gắn link bảng Trello trực tiếp trên
+                            Slack để đồng bộ nhận việc.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 07 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-07.png"
+                          data-lightbox-title="Hình 7 — Cấu trúc thư mục 2 cấp trên Google Drive"
+                          data-lightbox-caption="Tổ chức lưu trữ khoa học: Drive của tôi > Nhóm 21 - QHX 4 > 1. Tài liệu cá nhân_Nguyễn Đình Luyện với tệp đặt tên chuẩn hóa.">
+                          <span class="step-slide-badge">Hình 07</span>
+                          <img src="assets/project/Bai4/images/proof-07.png"
+                            alt="Cấu trúc thư mục 2 cấp trên Google Drive" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Google Drive</span>
+                          <h3 class="step-slide-title">Lưu trữ phân cấp 2 tầng</h3>
+                          <p class="step-slide-desc">Tách biệt thư mục nhóm và thư mục cá nhân kèm tên tệp chuẩn hóa
+                            <code>Nhóm 21_Báo cáo_Nguyễn Đình Luyện</code>.</p>
+                        </figcaption>
+                      </figure>
+
+                      <!-- Minh chứng 08 -->
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai4/images/proof-08.png"
+                          data-lightbox-title="Hình 8 — Phân quyền truy cập (Access Control) trên Google Docs"
+                          data-lightbox-caption="Thiết lập quyền chia sẻ ở chế độ Người nhận xét (Commenter) để các thành viên góp ý trực tiếp bên lề mà không làm hỏng định dạng gốc.">
+                          <span class="step-slide-badge">Hình 08</span>
+                          <img src="assets/project/Bai4/images/proof-08.png"
+                            alt="Cài đặt phân quyền chia sẻ Người nhận xét trên Google Docs" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Access Control</span>
+                          <h3 class="step-slide-title">Phân quyền &amp; Bảo toàn dữ liệu</h3>
+                          <p class="step-slide-desc">Cấp quyền <em>Người nhận xét</em> kết hợp <em>Version History</em>
+                            tránh ghi đè và mất mát nội dung khi đồng soạn thảo.</p>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 04. Thách thức & Giải pháp tối ưu quy trình nhóm -->
+                  <div class="detail-block detail-block-analysis">
+                    <div class="detail-eyebrow">04 / THÁCH THỨC &amp; GIẢI PHÁP TỐI ƯU QUY TRÌNH LÀM VIỆC NHÓM</div>
+                    <ol class="verify-steps">
+                      <li><strong>Chồng chéo &amp; khó theo dõi tiến độ:</strong> Số hóa đầu việc theo bảng Kanban trên
+                        <em>Trello</em>, gán rõ Assignee, Deadline, Nhãn màu và Checklist chi tiết từng bước xử lý dữ
+                        liệu.</li>
+                      <li><strong>Trôi thông tin thảo luận chuyên môn:</strong> Chuyển toàn bộ trao đổi lên kênh
+                        <code>#nhom-21</code> trên <em>Slack</em>, áp dụng quy tắc <em>Reply in thread</em> và
+                        <code>@mention</code> đúng người phụ trách.</li>
+                      <li><strong>Xung đột phiên bản &amp; mất dữ liệu khi đồng chỉnh sửa:</strong> Lưu trữ tập trung 2
+                        cấp trên <em>Google Drive</em>, phân quyền <em>Người nhận xét (Comment)</em> và kiểm soát bằng
+                        <em>Version History</em>.</li>
+                    </ol>
+                  </div>
+
+                  <!-- 05. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài 4 — Báo cáo kỹ năng làm việc nhóm &amp; công cụ hiệp đồng (Nhóm 21)</h3>
+                        <p class="pdf-meta">8 trang · 1,3 MB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/Bai4/tmpwqjozq_nhom-21_bao-cao_nguyen-dinh-luyen.pdf"
+                          class="btn btn-primary btn-compact" target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/Bai4/tmpwqjozq_nhom-21_bao-cao_nguyen-dinh-luyen.pdf"
+                          class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BÀI TẬP 05 ==================== -->
+          <article class="project-item reveal" id="project-05">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-05"
+                id="trigger-project-05">
+                <div class="project-trigger-index">
+                  <span class="project-num">05</span>
+                  <span class="project-chapter">Bài tập 2 · Mục 5.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</span>
+                  <p class="project-summary">
+                    Thiết kế bài thuyết trình chuyên đề 8 slide “AI &amp; Tự động hóa trong Data Engineering” bằng hệ
+                    sinh thái 3 công cụ AI với ~62% đóng góp sáng tạo cá nhân.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-05" role="region" aria-labelledby="trigger-project-05" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Tổng quan sản phẩm -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / TỔNG QUAN SẢN PHẨM &amp; TỶ LỆ ĐÓNG GÓP</div>
+                    <p class="detail-placeholder-text">
+                      <strong>Sản phẩm: Bài thuyết trình chuyên đề 8 slide “AI &amp; Tự động hóa trong Data Engineering
+                        (DataOps &amp; Data Observability)”.</strong> Kết hợp 3 công cụ AI tạo sinh (hỗ trợ ~38%) cùng
+                      quá trình tự biên tập học thuật, kiểm chứng số liệu gốc từ <strong>Databricks</strong> &amp;
+                      <strong>IBM</strong> và thiết kế 6 dạng bố cục (~62% đóng góp cá nhân).
+                    </p>
+                    <div class="stat-strip" aria-label="Chỉ số tổng quan Bài tập 05">
+                      <div class="stat-chip"><strong>8 slide</strong><span>Trình chiếu 16:9</span></div>
+                      <div class="stat-chip"><strong>3 công cụ AI</strong><span>Gemini · Imagen · Canva</span></div>
+                      <div class="stat-chip"><strong>~62%</strong><span>Đóng góp cá nhân</span></div>
+                      <div class="stat-chip"><strong>V1 → V3</strong><span>3 vòng tinh chỉnh</span></div>
+                    </div>
+                  </div>
+
+                  <!-- 02. Phối hợp 3 công cụ AI & Tiến hóa phiên bản -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">02 / PHỐI HỢP 3 CÔNG CỤ AI TẠO SINH &amp; TIẾN HÓA V1 → V3</div>
+                    <div class="prompt-tier-grid">
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Văn bản · Gemini</span>
+                        <h3 class="tier-title">Khởi tạo dàn ý &amp; cấu trúc</h3>
+                        <p class="tier-desc">
+                          Phác thảo khung 8 slide, kịch bản thuyết trình và tách rõ <em>Data Monitoring</em> với
+                          <em>Data Observability</em>; sau đó tự cắt gọn xuống 50–80 từ/slide và thay số liệu xác thực.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Hình ảnh · DALL-E / Imagen</span>
+                        <h3 class="tier-title">Đồ họa 3D không chữ</h3>
+                        <p class="tier-desc">
+                          Dùng ràng buộc <code>text-free composition</code> để tạo 2 hình minh họa 3D (16:9 &amp; 4:5)
+                          sạch chữ, đồng bộ tông xanh ngọc (<code>#0F3D3E</code>) và vàng hổ phách (<code>#FBBF24</code>).
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card is-highlight">
+                        <span class="tier-badge">Thiết kế · Canva AI</span>
+                        <h3 class="tier-title">Bố cục &amp; đồng bộ thị giác</h3>
+                        <p class="tier-desc">
+                          Gợi ý lưới thẻ 2×2, 3 thẻ KPI và bảng so sánh 2 cột; tự hoàn thiện typography tiếng Việt, độ
+                          tương phản và phối 6 dạng bố cục không lặp liên tiếp.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="ai-insight-box">
+                      <strong>Bước nhảy V1 → V2 → V3:</strong> Từ bản nháp thô 110–135 từ/slide với số liệu ước lượng
+                      chung chung (V1), tác giả thay bằng số liệu kiểm chứng từ <strong>Databricks</strong> (giảm 99%
+                      data downtime) và <strong>IBM CDO</strong> (giảm 93% thời gian báo cáo, 85% gỡ lỗi thủ công trên
+                      gần 4.000 pipeline), hoàn thiện 8 đoạn lời dẫn thuyết trình và trang tài liệu tham khảo (V3).
+                    </div>
+                  </div>
+
+                  <!-- 03. Trưng bày sản phẩm 8 slide & 4 minh chứng quy trình -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">03 / SẢN PHẨM HOÀN THIỆN (8 SLIDE) &amp; MINH CHỨNG QUY TRÌNH</div>
+
+                    <figure class="showcase-banner-card">
+                      <button type="button" class="showcase-banner-btn"
+                        data-lightbox-src="assets/project/Bai5/images/bai5-05.jpg"
+                        data-lightbox-title="Sản phẩm hoàn thiện — Tổng thể 8 trang trình chiếu AI & Data Engineering"
+                        data-lightbox-caption="8 slide hoàn chỉnh phối hợp 6 dạng bố cục (Cover 3D, 3 thẻ KPI Databricks/IBM, 4 trụ cột DataOps, Split Observability, Lưới 4 ứng dụng AI, So sánh 2 cột, 3 nguyên tắc kiểm soát rủi ro & Tài liệu tham khảo).">
+                        <span class="step-slide-badge">Sản phẩm cuối · 8 Slide</span>
+                        <img src="assets/project/Bai5/images/bai5-05.jpg"
+                          alt="Tổng thể 8 trang trình chiếu AI và Tự động hóa trong Data Engineering" loading="lazy" />
+                      </button>
+                    </figure>
+
+                    <div class="step-carousel-header" style="margin-top: 1rem;">
+                      <div class="detail-eyebrow">QUÁ TRÌNH THỰC HIỆN TRÊN 3 CÔNG CỤ AI</div>
+                      <div class="carousel-controls">
+                        <span class="carousel-counter" data-carousel-counter>01 / 04</span>
+                        <button type="button" class="carousel-nav-btn" data-carousel-prev
+                          aria-label="Xem bước trước">←</button>
+                        <button type="button" class="carousel-nav-btn" data-carousel-next
+                          aria-label="Xem bước tiếp theo">→</button>
+                      </div>
+                    </div>
+
+                    <div class="step-carousel-track" data-carousel-track tabindex="0"
+                      aria-label="Minh chứng quá trình sáng tạo Bài tập 05">
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai5/images/bai5-01.png"
+                          data-lightbox-title="Bước 1 — Khởi tạo dàn ý 8 slide trên Google Gemini"
+                          data-lightbox-caption="Prompt đóng vai giảng viên Quản trị dữ liệu, giới hạn tối đa 70 từ/slide cho chủ đề DataOps, Data Observability và Agentic AI.">
+                          <span class="step-slide-badge">Gemini · V1</span>
+                          <img src="assets/project/Bai5/images/bai5-01.png"
+                            alt="Khởi tạo dàn ý 8 slide trên Google Gemini" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Google Gemini</span>
+                          <h3 class="step-slide-title">Khởi tạo dàn ý 8 slide</h3>
+                          <p class="step-slide-desc">Đóng vai giảng viên Quản trị dữ liệu để phác thảo khung thông điệp
+                            từng trang.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai5/images/bai5-02.png"
+                          data-lightbox-title="Bước 2 — Tinh chỉnh dàn ý & tách Data Monitoring vs Observability"
+                          data-lightbox-caption="Yêu cầu Gemini rút gọn mật độ chữ xuống 40–55 từ/slide và tách rõ khái niệm Data Monitoring với Data Observability.">
+                          <span class="step-slide-badge">Gemini · V2</span>
+                          <img src="assets/project/Bai5/images/bai5-02.png"
+                            alt="Tinh chỉnh dàn ý rút gọn số từ trên Gemini" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Tinh chỉnh V2</span>
+                          <h3 class="step-slide-title">Rút gọn &amp; chuẩn hóa khái niệm</h3>
+                          <p class="step-slide-desc">Cắt gọn mật độ chữ và tách riêng trang đối chiếu Monitoring với
+                            Observability.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai5/images/bai5-03.jpg"
+                          data-lightbox-title="Bước 3 — Sinh đồ họa 3D không chữ trên NightCafe (DALL-E / Imagen)"
+                          data-lightbox-caption="Áp dụng prompt Minimalist 3D isometric với ràng buộc text-free composition để tạo ảnh minh họa Data Observability tông xanh ngọc – hổ phách.">
+                          <span class="step-slide-badge">DALL-E / Imagen</span>
+                          <img src="assets/project/Bai5/images/bai5-03.jpg"
+                            alt="Tạo ảnh 3D isometric trên nền tảng NightCafe" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">text-free 3D</span>
+                          <h3 class="step-slide-title">Sinh ảnh minh họa 3D</h3>
+                          <p class="step-slide-desc">Tạo hình nền 3D đồng nhất bảng màu xanh ngọc – hổ phách không dính
+                            lỗi chữ.</p>
+                        </figcaption>
+                      </figure>
+
+                      <figure class="step-slide-card">
+                        <button type="button" class="step-slide-media"
+                          data-lightbox-src="assets/project/Bai5/images/bai5-04.jpg"
+                          data-lightbox-title="Bước 4 — Dàn trang trình chiếu trên Canva AI"
+                          data-lightbox-caption="Ứng dụng Canva AI gợi ý khung lưới thẻ 2x2, 3 thẻ KPI và tự hoàn thiện căn lề, độ tương phản cùng phông chữ tiếng Việt.">
+                          <span class="step-slide-badge">Canva AI</span>
+                          <img src="assets/project/Bai5/images/bai5-04.jpg"
+                            alt="Thiết kế bố cục bài thuyết trình bằng Canva AI" loading="lazy" />
+                        </button>
+                        <figcaption class="step-slide-body">
+                          <span class="step-slide-shortcut">Magic Design</span>
+                          <h3 class="step-slide-title">Dàn trang &amp; đồng bộ 16:9</h3>
+                          <p class="step-slide-desc">Phối 6 dạng bố cục đa dạng, căn chỉnh typography tiếng Việt và hoàn
+                            thiện 8 slide.</p>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 04. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài 5 — Báo cáo &amp; Hồ sơ dự án ứng dụng AI tạo sinh (8 Slide)</h3>
+                        <p class="pdf-meta">10 trang · 808 KB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/Bai5/tmp3ygnxm_bai5.pdf" class="btn btn-primary btn-compact"
+                          target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/Bai5/tmp3ygnxm_bai5.pdf" class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== BÀI TẬP 06 ==================== -->
+          <article class="project-item reveal" id="project-06">
+            <h2 class="project-heading">
+              <button type="button" class="project-trigger" aria-expanded="false" aria-controls="panel-project-06"
+                id="trigger-project-06">
+                <div class="project-trigger-index">
+                  <span class="project-num">06</span>
+                  <span class="project-chapter">Bài tập 4 · Mục 6.4</span>
+                </div>
+
+                <div class="project-trigger-main">
+                  <span class="project-name">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</span>
+                  <p class="project-summary">
+                    Phân tích chính sách AI tại ĐHQGHN/USSH, 3 vấn đề đạo đức học thuật, xây dựng bộ 6 nguyên tắc cá
+                    nhân và Infographic minh họa.
+                  </p>
+                </div>
+
+                <div class="project-trigger-action" aria-hidden="true">
+                  <span class="project-action-text">Xem chi tiết</span>
+                  <span class="project-toggle-icon"></span>
+                </div>
+              </button>
+            </h2>
+
+            <div class="project-panel" id="panel-project-06" role="region" aria-labelledby="trigger-project-06" inert>
+              <div class="project-panel-inner">
+                <div class="project-detail-grid">
+                  <!-- 01. Chính sách & Liên kết thực tiễn -->
+                  <div class="detail-block detail-block-objective">
+                    <div class="detail-eyebrow">01 / CHÍNH SÁCH AI TẠI ĐHQGHN &amp; ĐỀ XUẤT GIẢI PHÁP</div>
+                    <p class="detail-placeholder-text">
+                      Liên kết trực tiếp với <strong>Quyết định số 3499/QĐ-ĐHQGHN (07/07/2025)</strong> đưa học phần
+                      bắt buộc <code>VNU1001</code> vào giảng dạy từ khóa 2025, định hướng tập huấn 100% giảng viên tại
+                      <strong>USSH</strong> và đối chiếu với <strong>HUST / NEU</strong>. Đề xuất nhà trường ban hành
+                      biểu mẫu khai báo và quy chuẩn trích dẫn AI thống nhất theo từng nhóm môn học, kèm nhật ký thực
+                      hành minh bạch trên Gemini.
+                    </p>
+                    <div class="stat-strip" aria-label="Chỉ số tổng quan Bài tập 06">
+                      <div class="stat-chip"><strong>QĐ 3499</strong><span>Chính sách ĐHQGHN</span></div>
+                      <div class="stat-chip"><strong>3 vấn đề</strong><span>Đạo đức học thuật</span></div>
+                      <div class="stat-chip"><strong>6 nguyên tắc</strong><span>Cam kết cá nhân</span></div>
+                      <div class="stat-chip"><strong>Infographic</strong><span>3 Ranh giới · 5 Nguyên tắc</span></div>
+                    </div>
+                  </div>
+
+                  <!-- 02. Phân tích 3 vấn đề đạo đức AI -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="detail-eyebrow">02 / PHÂN TÍCH 3 VẤN ĐỀ ĐẠO ĐỨC AI &amp; GIẢI PHÁP</div>
+                    <div class="prompt-tier-grid">
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Vấn đề 01</span>
+                        <h3 class="tier-title">Hỗ trợ hợp lý vs Gian lận</h3>
+                        <p class="tier-desc">
+                          <strong>Hợp lý:</strong> Gợi ý dàn ý, giải thích khái niệm, rà soát ngữ pháp trên bản nháp tự
+                          viết. <strong>Gian lận:</strong> Viết hộ toàn bài, tạo số liệu giả hoặc sao chép không khai
+                          báo.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card">
+                        <span class="tier-badge">Vấn đề 02</span>
+                        <h3 class="tier-title">Sở hữu trí tuệ &amp; Trích dẫn</h3>
+                        <p class="tier-desc">
+                          AI không phải chủ thể bản quyền và dễ gây “ảo giác trích dẫn”. <strong>Giải pháp:</strong>
+                          Kiểm chứng 100% trên Google Scholar và ghi rõ tuyên bố vai trò hỗ trợ của AI cuối bài.
+                        </p>
+                      </div>
+
+                      <div class="prompt-tier-card is-highlight">
+                        <span class="tier-badge">Vấn đề 03</span>
+                        <h3 class="tier-title">Tác động đến tư duy độc lập</h3>
+                        <p class="tier-desc">
+                          Ỷ lại vào AI làm mất quá trình “vật lộn với tri thức” và bản sắc diễn đạt. <strong>Giải
+                            pháp:</strong> Luôn tự đọc tài liệu và phác thảo lập luận cá nhân trước khi mở công cụ AI.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 03. Bộ 6 nguyên tắc cá nhân & Infographic -->
+                  <div class="detail-block detail-block-gallery">
+                    <div class="eval-table-header">
+                      <div class="detail-eyebrow">03 / BỘ 6 NGUYÊN TẮC CÁ NHÂN &amp; INFOGRAPHIC MINH HỌA</div>
+                      <p class="eval-legend">6 nguyên tắc chi tiết trong báo cáo được cô đọng thành <strong>5 Nguyên tắc vàng</strong> trên Infographic</p>
+                    </div>
+                    <div class="ethics-showcase-grid">
+                      <ol class="principles-list">
+                        <li class="principle-row">
+                          <span class="principle-idx">01</span>
+                          <div>
+                            <strong>Tự tư duy trước khi mở công cụ AI:</strong> Tự đọc tài liệu, phác thảo ý tưởng và
+                            cấu trúc lập luận trước, chỉ dùng AI để phản biện hoặc mở rộng góc nhìn.
+                          </div>
+                        </li>
+                        <li class="principle-row">
+                          <span class="principle-idx">02</span>
+                          <div>
+                            <strong>Tuyệt đối không nộp sản phẩm AI tạo nguyên bản:</strong> Không sao chép nguyên văn;
+                            mọi nội dung tham khảo phải được chọn lọc và diễn đạt lại bằng văn phong cá nhân.
+                          </div>
+                        </li>
+                        <li class="principle-row">
+                          <span class="principle-idx">03</span>
+                          <div>
+                            <strong>Kiểm chứng 100% thông tin và nguồn trích dẫn:</strong> Đối chiếu mọi số liệu, định
+                            nghĩa và tài liệu gợi ý trên Google Scholar, giáo trình hoặc cổng thông tin chính thức.
+                          </div>
+                        </li>
+                        <li class="principle-row">
+                          <span class="principle-idx">04</span>
+                          <div>
+                            <strong>Khai báo minh bạch việc sử dụng AI:</strong> Ghi rõ tên công cụ, thời điểm và vai
+                            trò hỗ trợ (gợi ý dàn ý, kiểm tra ngữ pháp...) tại phần chú thích cuối bài.
+                          </div>
+                        </li>
+                        <li class="principle-row">
+                          <span class="principle-idx">05</span>
+                          <div>
+                            <strong>Tôn trọng quyền sở hữu trí tuệ:</strong> Không yêu cầu AI mô phỏng trái phép tác
+                            phẩm có bản quyền; luôn trích dẫn tác giả gốc theo chuẩn Harvard/APA.
+                          </div>
+                        </li>
+                        <li class="principle-row">
+                          <span class="principle-idx">06</span>
+                          <div>
+                            <strong>Bảo vệ dữ liệu cá nhân và thông tin mật:</strong> Không đưa thông tin cá nhân, dữ
+                            liệu khảo sát chưa ẩn danh, mật khẩu hay tài liệu nội bộ vào cửa sổ chat AI công khai.
+                          </div>
+                        </li>
+                      </ol>
+
+                      <figure class="infographic-card">
+                        <button type="button" class="infographic-btn"
+                          data-lightbox-src="assets/project/bai6/tmp5c3wnn_anh.png"
+                          data-lightbox-title="Infographic — Sử dụng AI có trách nhiệm trong học thuật"
+                          data-lightbox-caption="Infographic dọc 3 tầng hệ thống hóa 3 Ranh giới cần nhớ (Hỗ trợ tư duy, Minh bạch & Trích dẫn, Kiểm chứng thông tin) và 5 Nguyên tắc vàng.">
+                          <span class="step-slide-badge">Infographic</span>
+                          <img src="assets/project/bai6/tmp5c3wnn_anh.png"
+                            alt="Infographic hướng dẫn sử dụng AI có trách nhiệm trong học thuật" loading="lazy" />
+                        </button>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- 04. Đính kèm PDF -->
+                  <div class="detail-block detail-block-pdf">
+                    <div class="pdf-attachment-card">
+                      <div class="pdf-info">
+                        <span class="pdf-kicker">TÀI LIỆU BÀI LÀM (PDF)</span>
+                        <h3 class="pdf-filename">Bài 6 — Sử dụng Trí tuệ nhân tạo có trách nhiệm và đạo đức trong học
+                          thuật</h3>
+                        <p class="pdf-meta">4 trang · 404 KB</p>
+                      </div>
+                      <div class="pdf-actions">
+                        <a href="assets/project/bai6/tmp3ygnxm_bai6.pdf" class="btn btn-primary btn-compact"
+                          target="_blank" rel="noopener noreferrer">
+                          <span>Xem PDF đầy đủ</span>
+                          <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="assets/project/bai6/tmp3ygnxm_bai6.pdf" class="btn btn-secondary btn-compact" download>
+                          <span>Tải xuống PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Điều hướng chuyển trang cuối danh sách -->
+        <div class="projects-next-bar reveal">
+          <a href="index.html" class="btn btn-secondary">
+            <span aria-hidden="true">←</span>
+            <span>Quay lại Giới thiệu</span>
+          </a>
+          <a href="reflection.html" class="btn btn-primary">
+            <span>Sang trang Tổng kết</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 07 – FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-identity footer-identity"
+            aria-label="Trang chủ Digital Portfolio - Đại học Quốc gia Hà Nội">
+            <span class="footer-logo-frame">
+              <img src="assets/images/vnu_logo.png" alt="Logo Đại học Quốc gia Hà Nội (VNU)"
+                class="brand-vnu-logo footer-vnu-logo" width="40" height="40" />
+            </span>
+            <span class="brand-divider footer-brand-divider" aria-hidden="true"></span>
+            <div class="brand-text">
+              <span class="brand-title footer-brand-title">DIGITAL PORTFOLIO</span>
+              <span class="brand-course footer-brand-course">NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO</span>
+            </div>
+          </a>
+
+          <div class="footer-personal-info">
+            <p class="footer-person-name">Nguyễn Đình Luyện</p>
+            <p class="footer-person-detail">Quản lý thông tin — Khoa Học Xã Hội và Nhân Văn</p>
+            <div class="footer-milan-strip">
+              <img src="assets/images/logo.png" alt="Huy hiệu AC Milan" width="18" height="26" />
+              <span>Sempre Milan · 1899</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Liên kết cuối trang">
+          <p class="footer-nav-heading">Điều hướng</p>
+          <ul class="footer-nav-list">
+            <li><a href="index.html" class="footer-nav-link">Giới thiệu</a></li>
+            <li><a href="projects.html" class="footer-nav-link">Dự án</a></li>
+            <li><a href="reflection.html" class="footer-nav-link">Tổng kết</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Digital Portfolio — Nguyễn Đình Luyện.</p>
+        <a href="#top" class="footer-back-top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Khối điều khiển vuông gọn ở góc dưới bên phải khi đang mở một bài tập -->
+  <div class="project-floating-dock" id="projectFloatingDock" role="region"
+    aria-label="Điều khiển nhanh bài tập đang xem" aria-hidden="true" inert>
+    <span class="dock-status" id="dockStatusText">Bài 01 / 06</span>
+
+    <div class="dock-nav-pair">
+      <button type="button" class="dock-btn dock-btn-nav" id="dockPrevBtn" aria-label="Chuyển sang bài trước"
+        title="Bài trước">
+        <span aria-hidden="true">←</span>
+      </button>
+      <button type="button" class="dock-btn dock-btn-nav" id="dockNextBtn" aria-label="Chuyển sang bài tiếp theo"
+        title="Bài tiếp theo">
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <button type="button" class="dock-btn dock-btn-collapse" id="dockCollapseBtn" aria-label="Thu gọn bài đang mở">
+      <span>Thu gọn</span>
+      <span aria-hidden="true">↑</span>
+    </button>
+  </div>
+
+  <!-- Modal phóng to ảnh minh họa (Lightbox dùng chung) -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-heading-group">
+          <span class="lightbox-counter" id="lightboxCounter" hidden>01 / 12</span>
+          <h3 class="lightbox-title" id="lightboxTitle">Ảnh minh họa</h3>
+        </div>
+        <button type="button" class="lightbox-close-btn" data-lightbox-close aria-label="Đóng khung xem ảnh">✕</button>
+      </div>
+      <div class="lightbox-image-wrap">
+        <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn" aria-label="Ảnh trước"
+          hidden>←</button>
+        <img src="" alt="" id="lightboxImg" />
+        <button type="button" class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo"
+          hidden>→</button>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

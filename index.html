@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Nguyễn Đình Luyện — Digital Portfolio | Giới thiệu</title>
+  <meta name="description" content="Trang giới thiệu Digital Portfolio cá nhân — Nguyễn Đình Luyện" />
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SECTION 01 – HEADER
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-identity" aria-label="Trang chủ Digital Portfolio - Đại học Quốc gia Hà Nội">
+        <img src="assets/images/vnu_logo.png" alt="Logo Đại học Quốc gia Hà Nội (VNU)" class="brand-vnu-logo" width="42"
+          height="42" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-course">NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO</span>
+          <span class="brand-title">DIGITAL PORTFOLIO</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"
+        aria-label="Mở menu điều hướng">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <div class="header-right-group">
+        <nav class="primary-nav" id="primaryNav" aria-label="Điều hướng chính">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link is-active" aria-current="page">Giới thiệu</a>
+            </li>
+            <li class="nav-item">
+              <a href="projects.html" class="nav-link">Dự án</a>
+            </li>
+            <li class="nav-item">
+              <a href="reflection.html" class="nav-link">Tổng kết</a>
+            </li>
+          </ul>
+        </nav>
+        <span class="milan-crest-badge" title="AC Milan — Rossoneri Edition">
+          <img src="assets/images/logo.png" alt="Logo CLB AC Milan" width="28" height="40" />
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 02 – HERO
+         ========================================================= -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <!-- Vùng trái: Nội dung Editorial -->
+        <div class="hero-content reveal">
+          <div class="editorial-tag-row">
+            <span class="editorial-kicker">DIGITAL PORTFOLIO</span>
+            <span class="editorial-divider" aria-hidden="true"></span>
+            <span class="editorial-code">ED. 01</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">Nguyễn Đình Luyện</h1>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="meta-label">Ngành học</span>
+              <span class="meta-value">Quản lý thông tin</span>
+            </div>
+            <span class="meta-separator" aria-hidden="true">/</span>
+            <div class="hero-meta-item">
+              <span class="meta-label">Trường học</span>
+              <span class="meta-value">Khoa Học Xã Hội và Nhân Văn</span>
+            </div>
+          </div>
+
+          <p class="hero-lead">
+            Chào mừng bạn đến với <strong>Digital Portfolio</strong> của tôi. Đây là nơi tôi tập hợp lại toàn bộ sản
+            phẩm của học phần
+            <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo</strong>, sắp xếp thành một tài liệu duy nhất để
+            dễ xem
+            lại và chia sẻ.
+          </p>
+
+          <div class="hero-actions">
+            <a href="projects.html" class="btn btn-primary">
+              <span>Khám phá dự án</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#about-me" class="btn btn-secondary">
+              <span>Tìm hiểu về tôi</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Vùng phải: Khung ảnh đại diện phong cách Editorial -->
+        <div class="hero-artwork-wrap reveal">
+          <figure class="hero-portrait-card">
+            <div class="portrait-image-box">
+              <img src="assets/images/Thuy.jpg" alt="Ảnh đại diện của Nguyễn Đình Luyện" class="portrait-img"
+                onerror="this.classList.add('is-empty')" />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHU VỰC 2, 3, 4 – GIỚI THIỆU BẢN THÂN, HỌC VẤN & SỞ THÍCH
+         ========================================================= -->
+    <section class="section about-section" id="about-me" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">01 / ABOUT ME</div>
+          <div class="section-title-group">
+            <h2 class="section-title" id="about-heading">Giới thiệu bản thân</h2>
+
+          </div>
+        </div>
+
+        <div class="about-bento">
+          <!-- Thẻ bên trái: Giới thiệu bản thân kết hợp Sở thích -->
+          <article class="bento-card about-card-story reveal">
+            <div class="about-story-main">
+              <div class="card-eyebrow">GIỚI THIỆU BẢN THÂN</div>
+              <p class="about-story-body">
+                Tôi là Nguyễn Đình Luyện, hiện đang là sinh viên ngành Quản lý thông tin tại Trường Đại học Khoa học Xã
+                hội và Nhân văn – Đại học Quốc gia Hà Nội. Tôi quan tâm đến công nghệ, máy tính, yêu thích võ thuật
+                và chơi game.
+              </p>
+            </div>
+
+            <div class="about-interests-block">
+              <div class="card-eyebrow">SỞ THÍCH &amp; QUAN TÂM</div>
+              <ul class="interest-tags" aria-label="Danh sách sở thích và lĩnh vực quan tâm">
+                <li class="interest-tag">Công nghệ</li>
+                <li class="interest-tag">Máy tính</li>
+                <li class="interest-tag">Võ thuật</li>
+                <li class="interest-tag">Chơi game</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Thẻ bên phải: Học vấn -->
+          <article class="bento-card about-card-education reveal">
+            <div class="card-eyebrow">HỌC VẤN</div>
+            <h3 class="card-title">Thông tin học tập</h3>
+            <dl class="edu-meta-list">
+              <div class="edu-meta-row">
+                <dt>Trường học</dt>
+                <dd>Khoa Học Xã Hội và Nhân Văn</dd>
+              </div>
+              <div class="edu-meta-row">
+                <dt>Ngành học</dt>
+                <dd>Quản lý thông tin</dd>
+              </div>
+              <div class="edu-meta-row">
+                <dt>Khoa</dt>
+                <dd>Quản trị thông tin</dd>
+              </div>
+              <div class="edu-meta-row">
+                <dt>Mã Lớp</dt>
+                <dd>VNU1001 QHX 4</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHU VỰC 5 – MỤC TIÊU HỌC TẬP VÀ ĐỊNH HƯỚNG PHÁT TRIỂN
+         ========================================================= -->
+    <section class="section goals-section" id="learning-goals" aria-labelledby="goals-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-index">02 / LEARNING GOALS</div>
+          <div class="section-title-group">
+            <h2 class="section-title" id="goals-heading">Mục tiêu học tập và định hướng phát triển</h2>
+
+          </div>
+        </div>
+
+        <!-- Bento Grid 4 thẻ bất đối xứng (1 thẻ nổi bật màu xanh lá) -->
+        <div class="goals-bento">
+          <!-- Thẻ 01: Chiếm 7 cột (Thẻ nổi bật màu xanh lá) -->
+          <article class="bento-card goal-card goal-card-wide goal-card-featured reveal">
+            <div class="goal-card-top">
+              <span class="goal-number">Mục tiêu 01</span>
+              <span class="goal-badge">TRỌNG TÂM</span>
+            </div>
+            <h3 class="goal-title">NẮM VỮNG KỸ NĂNG SỐ</h3>
+            <p class="goal-desc">Rèn luyện khả năng sử dụng các công cụ và nền tảng số để hỗ trợ việc học tập, quản lý
+              thông tin và giải quyết công việc hiệu quả.</p>
+          </article>
+
+          <!-- Thẻ 02: Chiếm 5 cột -->
+          <article class="bento-card goal-card goal-card-narrow reveal">
+            <div class="goal-card-top">
+              <span class="goal-number">Mục tiêu 02</span>
+              <span class="goal-badge">KỸ NĂNG</span>
+            </div>
+            <h3 class="goal-title">NÂNG CAO NĂNG LỰC THÔNG TIN</h3>
+            <p class="goal-desc">Biết cách tìm kiếm, chọn lọc, đánh giá và sử dụng thông tin từ các nguồn đáng tin cậy,
+              phục vụ học tập và nghiên cứu.</p>
+          </article>
+
+          <!-- Thẻ 03: Chiếm 5 cột -->
+          <article class="bento-card goal-card goal-card-narrow reveal">
+            <div class="goal-card-top">
+              <span class="goal-number">Mục tiêu 03</span>
+              <span class="goal-badge">ĐỊNH HƯỚNG</span>
+            </div>
+            <h3 class="goal-title">ỨNG DỤNG TRÍ TUỆ NHÂN TẠO </h3>
+            <p class="goal-desc">Tìm hiểu và vận dụng các công cụ AI vào học tập, sáng tạo nội dung; đồng thời rèn luyện
+              kỹ năng đặt câu lệnh (Prompt) hiệu quả.</p>
+          </article>
+
+          <!-- Thẻ 04: Chiếm 7 cột -->
+          <article class="bento-card goal-card goal-card-wide reveal">
+            <div class="goal-card-top">
+              <span class="goal-number">Mục tiêu 04</span>
+              <span class="goal-badge">PHÁT TRIỂN</span>
+            </div>
+            <h3 class="goal-title">PHÁT TRIỂN BẢN THÂN</h3>
+            <p class="goal-desc">Tăng cường khả năng tự học, tư duy sáng tạo và hợp tác trong môi trường số; hình thành
+              ý thức sử dụng công nghệ và AI một cách có trách nhiệm.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHU VỰC 6 – MỤC ĐÍCH XÂY DỰNG PORTFOLIO
+         ========================================================= -->
+    <section class="section purpose-section" id="portfolio-purpose" aria-labelledby="purpose-heading">
+      <div class="container">
+        <div class="purpose-editorial-layout">
+          <!-- Cột trái: Câu tiêu đề lớn kiểu Editorial -->
+          <div class="purpose-statement reveal">
+            <div class="section-index">03 / PORTFOLIO PURPOSE</div>
+            <h2 class="purpose-headline" id="purpose-heading">
+              Mục đích xây dựng Digital Portfolio
+            </h2>
+          </div>
+
+          <!-- Cột phải: Ba nội dung đánh số theo bố cục danh mục Editorial -->
+          <div class="purpose-list">
+            <article class="purpose-item reveal">
+              <span class="purpose-num">01.</span>
+              <div class="purpose-item-body">
+                <h3 class="purpose-item-title">Thể hiện năng lực</h3>
+                <p class="purpose-item-desc">Giới thiệu những kiến thức, kỹ năng và khả năng ứng dụng công nghệ số được
+                  tích lũy trong quá trình học tập.</p>
+              </div>
+            </article>
+
+            <article class="purpose-item reveal">
+              <span class="purpose-num">02.</span>
+              <div class="purpose-item-body">
+                <h3 class="purpose-item-title">Lưu trữ sản phẩm học tập</h3>
+                <p class="purpose-item-desc">Tổng hợp và hệ thống hóa các bài tập, dự án cùng sản phẩm học tập vào một
+                  không gian trực tuyến thống nhất.</p>
+              </div>
+            </article>
+
+            <article class="purpose-item reveal">
+              <span class="purpose-num">03.</span>
+              <div class="purpose-item-body">
+                <h3 class="purpose-item-title">Theo dõi quá trình phát triển</h3>
+                <p class="purpose-item-desc">Nhìn lại quá trình học tập, đánh giá những kiến thức và kỹ năng đã đạt
+                  được, từ đó xác định hướng cải thiện trong tương lai.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 07 – FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Cột thương hiệu VNU & thông tin cá nhân -->
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-identity footer-identity"
+            aria-label="Trang chủ Digital Portfolio - Đại học Quốc gia Hà Nội">
+            <span class="footer-logo-frame">
+              <img src="assets/images/vnu_logo.png" alt="Logo Đại học Quốc gia Hà Nội (VNU)"
+                class="brand-vnu-logo footer-vnu-logo" width="40" height="40" />
+            </span>
+            <span class="brand-divider footer-brand-divider" aria-hidden="true"></span>
+            <div class="brand-text">
+              <span class="brand-title footer-brand-title">DIGITAL PORTFOLIO</span>
+              <span class="brand-course footer-brand-course">NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO</span>
+            </div>
+          </a>
+
+          <div class="footer-personal-info">
+            <p class="footer-person-name">Nguyễn Đình Luyện</p>
+            <p class="footer-person-detail">Quản lý thông tin — Khoa Học Xã Hội và Nhân Văn</p>
+            <div class="footer-milan-strip">
+              <img src="assets/images/logo.png" alt="Huy hiệu AC Milan" width="18" height="26" />
+              <span>Sempre Milan · 1899</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột điều hướng -->
+        <nav class="footer-nav" aria-label="Liên kết cuối trang">
+          <p class="footer-nav-heading">Điều hướng</p>
+          <ul class="footer-nav-list">
+            <li><a href="index.html" class="footer-nav-link">Giới thiệu</a></li>
+            <li><a href="projects.html" class="footer-nav-link">Dự án</a></li>
+            <li><a href="reflection.html" class="footer-nav-link">Tổng kết</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Digital Portfolio — Nguyễn Đình Luyện.</p>
+        <a href="#top" class="footer-back-top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
