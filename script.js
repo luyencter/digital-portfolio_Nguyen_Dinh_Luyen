@@ -71,6 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
   handleScroll();
   window.addEventListener('scroll', handleScroll, { passive: true });
 
+  // Nút Lên đầu trang luôn cuộn mượt về tọa độ 0 (tránh bị header sticky đánh lừa vị trí)
+  document.querySelectorAll('.footer-back-top').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
   /* --------------------------------------------------------------------------
      3. HIỆU ỨNG XUẤT HIỆN TINH TẾ (TÔN TRỌNG PREFERS-REDUCED-MOTION)
      -------------------------------------------------------------------------- */
