@@ -205,11 +205,26 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     };
 
+    const preloadProjectImages = (item) => {
+      if (!item || item.dataset.imagesPreloaded === 'true') return;
+      item.dataset.imagesPreloaded = 'true';
+      const imgs = item.querySelectorAll('.project-panel img');
+      imgs.forEach((img) => {
+        if (img.loading === 'lazy') {
+          img.loading = 'eager';
+        }
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
     const openSingleProject = (targetItem, shouldScroll = true) => {
       const otherOpenItems = itemsArray.filter(
         (item) => item !== targetItem && item.classList.contains('is-open')
       );
       activeProjectIndex = itemsArray.indexOf(targetItem);
+      preloadProjectImages(targetItem);
 
       // Đóng gọn các bài khác trước khi tính tọa độ để trang không bị nhảy 2 nhịp
       if (otherOpenItems.length > 0) {
@@ -237,6 +252,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     };
+
+    itemsArray.forEach((item) => {
+      const trigger = item.querySelector('.project-trigger');
+      if (!trigger) return;
+      const warmUp = () => preloadProjectImages(item);
+      trigger.addEventListener('pointerenter', warmUp, { passive: true, once: true });
+      trigger.addEventListener('focus', warmUp, { passive: true, once: true });
+      trigger.addEventListener('touchstart', warmUp, { passive: true, once: true });
+    });
 
     // Các nút trên thanh nổi góc dưới (Bài trước / Thu gọn / Bài tiếp)
     if (dockPrevBtn) {
@@ -516,6 +540,21 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeGroup = [];
     let activeIdx = 0;
 
+    const preloadLightboxNeighbors = (idx) => {
+      [idx - 1, idx + 1].forEach((neighborIdx) => {
+        const neighborBtn = activeGroup[neighborIdx];
+        if (!neighborBtn) return;
+        const neighborSrc = neighborBtn.getAttribute('data-lightbox-src');
+        if (!neighborSrc) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = neighborSrc;
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
     const renderLightboxItem = () => {
       const btn = activeGroup[activeIdx];
       if (!btn) return;
@@ -523,10 +562,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const title = btn.getAttribute('data-lightbox-title') || 'Ảnh minh họa';
       const caption = btn.getAttribute('data-lightbox-caption') || '';
 
+      lightboxImg.decoding = 'async';
       lightboxImg.src = src;
       lightboxImg.alt = title;
       if (lightboxTitle) lightboxTitle.textContent = title;
       if (lightboxCaption) lightboxCaption.textContent = caption;
+      preloadLightboxNeighbors(activeIdx);
 
       const hasMulti = activeGroup.length > 1;
       if (lightboxCounter) {

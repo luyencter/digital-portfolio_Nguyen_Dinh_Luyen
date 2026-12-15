@@ -1125,34 +1125,57 @@ button {
 }
 
 @media (max-width: 768px) {
+  .site-header .container {
+    padding-inline: 0;
+  }
+
+  .header-inner {
+    border-radius: 0;
+    border-inline: none;
+    padding-inline: var(--container-pad);
+    gap: 0.65rem;
+  }
 
   /* Thu gọn cụm nhận diện VNU trên điện thoại */
   .brand-identity {
-    gap: 0.6rem;
-    max-width: calc(100% - 54px);
+    gap: 0.55rem;
+    max-width: calc(100% - 92px);
   }
 
   .brand-vnu-logo {
-    height: 34px;
+    height: 32px;
   }
 
   .brand-divider {
-    height: 26px;
+    height: 24px;
   }
 
   .brand-course {
-    font-size: 0.58rem;
-    line-height: 1.2;
+    font-size: 0.55rem;
+    line-height: 1.18;
   }
 
   .brand-title {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
 
-  /* Responsive menu trên điện thoại */
+  .header-right-group {
+    order: 2;
+    margin-left: auto;
+    gap: 0.5rem;
+  }
+
+  .milan-crest-badge {
+    height: 30px;
+  }
+
+  /* Responsive menu trên điện thoại — nút Hamburger sát mép phải */
   .menu-toggle {
+    order: 3;
     display: inline-flex;
     flex-shrink: 0;
+    width: 38px;
+    height: 38px;
   }
 
   .primary-nav {
@@ -1160,9 +1183,12 @@ button {
     top: var(--header-height);
     left: 0;
     right: 0;
-    background-color: var(--color-bg-primary);
-    border-bottom: 1px solid var(--color-border);
-    padding: 1rem var(--container-pad) 1.5rem;
+    background-color: rgba(11, 11, 15, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border-strong);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+    padding: 0.85rem var(--container-pad) 1.15rem;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -1182,17 +1208,21 @@ button {
   }
 
   .nav-link {
-    padding: 0.75rem 1rem;
+    padding: 0.72rem 1rem;
     border-radius: 10px;
+  }
+
+  .hero-portrait-card {
+    max-width: 245px;
   }
 
   /* Learning Goals: 1 cột trên điện thoại */
   .goals-bento {
-    gap: 16px;
+    gap: 14px;
   }
 
   .goal-card {
-    padding: 24px;
+    padding: 20px;
   }
 
   .goal-card-wide,
@@ -1201,12 +1231,63 @@ button {
   }
 
   .goal-title {
-    font-size: 1.3rem;
+    font-size: 1.18rem;
   }
 
   .purpose-item {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 44px 1fr;
     gap: 0.75rem;
+  }
+
+  /* Trang Dự án trên điện thoại: không giữ sticky để nhường không gian đọc */
+  .projects-sticky-bar {
+    position: static;
+  }
+
+  .eval-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-actions,
+  .pdf-actions,
+  .projects-next-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .pdf-actions .btn,
+  .projects-next-bar .btn {
+    width: 100%;
+  }
+
+  .step-slide-card {
+    flex: 0 0 82vw;
+  }
+
+  .project-floating-dock {
+    width: 118px;
+    padding: 0.48rem;
+    right: 0.65rem;
+    bottom: 0.75rem;
+    border-radius: 15px;
+  }
+
+  .footer-card {
+    padding: 1.15rem 1rem;
+  }
+
+  .footer-nav-list {
+    width: 100%;
+  }
+
+  .footer-nav-link {
+    flex: 1;
+    justify-content: center;
+    padding: 0.42rem 0.6rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -1341,7 +1422,7 @@ button {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background-color 0.28s var(--ease-out);
+  transition: border-color 0.22s var(--ease-out), background-color 0.22s var(--ease-out);
 }
 
 .project-item:hover {
@@ -1535,16 +1616,16 @@ button {
   transform: translate(-50%, -50%) rotate(0deg);
 }
 
-/* Nội dung xổ ra bên trong mỗi bài tập (1 hướng chuyển động thống nhất, không nhảy) */
+/* Nội dung xổ ra bên trong mỗi bài tập (1 hướng chuyển động thống nhất, mượt và nhẹ) */
 .project-panel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
   transition:
-    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s var(--ease-out),
-    visibility 0s linear 0.36s;
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s var(--ease-out),
+    visibility 0s linear 0.3s;
 }
 
 .project-item.is-open .project-panel {
@@ -1552,8 +1633,8 @@ button {
   opacity: 1;
   visibility: visible;
   transition:
-    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s var(--ease-out) 0.04s,
+    grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s var(--ease-out) 0.02s,
     visibility 0s linear 0s;
 }
 
@@ -1564,6 +1645,7 @@ button {
 .project-panel-inner {
   overflow: hidden;
   min-height: 0;
+  contain: layout style;
 }
 
 .project-detail-grid {
@@ -1573,41 +1655,15 @@ button {
   padding: clamp(1.1rem, 2vw, 1.5rem);
 }
 
-/* Hiệu ứng hiện nhẹ các khối bên trong theo cùng 1 nhịp */
+/* Hiệu ứng hiện nhẹ các khối bên trong đồng bộ, không giật lag */
 .project-detail-grid > .detail-block {
   opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.2s var(--ease-out),
-    transform 0.2s var(--ease-out);
+  transition: opacity 0.18s var(--ease-out);
 }
 
 .project-item.is-open .project-detail-grid > .detail-block {
   opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-item.is-open .project-detail-grid > .detail-block:nth-child(1) {
-  transition-delay: 0.04s;
-}
-
-.project-item.is-open .project-detail-grid > .detail-block:nth-child(2) {
-  transition-delay: 0.09s;
-}
-
-.project-item.is-open .project-detail-grid > .detail-block:nth-child(3) {
-  transition-delay: 0.14s;
-}
-
-.project-item.is-open .project-detail-grid > .detail-block:nth-child(4) {
-  transition-delay: 0.19s;
-}
-
-.project-item.is-open .project-detail-grid > .detail-block:nth-child(5) {
-  transition-delay: 0.24s;
+  transition: opacity 0.24s var(--ease-out) 0.04s;
 }
 
 .detail-block {
@@ -2640,16 +2696,19 @@ button {
 }
 
 .bento-card,
-.project-item,
 .challenge-card {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
+.project-item {
+  background-color: rgba(16, 16, 22, 0.95);
+}
+
 .project-item.is-open {
-  background-color: rgba(15, 15, 20, 0.92);
+  background-color: rgba(15, 15, 20, 0.97);
   border-color: var(--color-milan-red);
-  box-shadow: 0 14px 36px rgba(200, 16, 46, 0.16);
+  box-shadow: 0 12px 28px rgba(200, 16, 46, 0.14);
 }
 
 .detail-block,
