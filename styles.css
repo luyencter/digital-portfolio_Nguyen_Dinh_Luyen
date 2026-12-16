@@ -3357,6 +3357,96 @@ button {
 }
 
 /* ==========================================================================
+   GHI CHÚ SỬ DỤNG AI (TRANG TỔNG KẾT)
+   ========================================================================== */
+.ai-note-trigger-wrap {
+  margin-top: 1.5rem;
+}
+
+.ai-note-trigger {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(181, 176, 170, 0.45);
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+.ai-note-trigger:hover {
+  color: var(--color-text-primary);
+  text-decoration-color: var(--color-text-primary);
+}
+
+.ai-note-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.ai-note-modal[hidden] {
+  display: none;
+}
+
+.ai-note-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 12, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.ai-note-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 94vw);
+  padding: 2.25rem 2.25rem 2.1rem;
+  background-color: #1A1715;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ai-note-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-green-dark);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.ai-note-close-btn:hover {
+  background-color: var(--color-green-sub);
+  transform: scale(1.05);
+}
+
+.ai-note-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.85rem;
+  padding-right: 2.5rem;
+}
+
+.ai-note-body {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
    CHẾ ĐỘ IN & XUẤT FILE PDF (@media print)
    Tự động mở toàn bộ 6 bài tập để bản PDF nộp bài luôn đầy đủ nội dung
    ========================================================================== */
@@ -3365,6 +3455,8 @@ button {
   .projects-sticky-bar,
   .projects-toolbar,
   .projects-next-bar,
+  .ai-note-trigger-wrap,
+  .ai-note-modal,
   .project-floating-dock,
   .project-trigger-action,
   .footer-back-top,

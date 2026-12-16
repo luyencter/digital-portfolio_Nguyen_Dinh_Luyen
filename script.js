@@ -637,5 +637,39 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* --------------------------------------------------------------------------
+     6. MODAL GHI CHÚ SỬ DỤNG AI (TRANG TỔNG KẾT)
+     -------------------------------------------------------------------------- */
+  const aiNoteTrigger = document.getElementById('aiNoteTrigger');
+  const aiNoteModal = document.getElementById('aiNoteModal');
+
+  if (aiNoteTrigger && aiNoteModal) {
+    const aiNoteCloseBtn = aiNoteModal.querySelector('.ai-note-close-btn');
+
+    const openAiNote = () => {
+      aiNoteModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (aiNoteCloseBtn) aiNoteCloseBtn.focus();
+    };
+
+    const closeAiNote = () => {
+      aiNoteModal.hidden = true;
+      document.body.style.overflow = '';
+      aiNoteTrigger.focus();
+    };
+
+    aiNoteTrigger.addEventListener('click', openAiNote);
+
+    aiNoteModal.querySelectorAll('[data-ai-note-close]').forEach((el) => {
+      el.addEventListener('click', closeAiNote);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!aiNoteModal.hidden && event.key === 'Escape') {
+        closeAiNote();
+      }
+    });
+  }
 });
 

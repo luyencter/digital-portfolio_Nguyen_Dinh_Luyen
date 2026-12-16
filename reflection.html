@@ -73,7 +73,7 @@
           <div class="editorial-tag-row">
             <span class="editorial-kicker">TỔNG KẾT HÀNH TRÌNH</span>
             <span class="editorial-divider" aria-hidden="true"></span>
-            <span class="editorial-code">ED. 03 · ĐÁNH GIÁ BẢN THÂN</span>
+            <span class="editorial-code">ĐÁNH GIÁ BẢN THÂN</span>
           </div>
 
           <h1 class="hero-title projects-title" id="reflection-heading">
@@ -95,7 +95,7 @@
     <section class="section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-index">01 / KEY TAKEAWAYS</div>
+          <div class="section-index">01 / KIẾN THỨC CỐT LÕI</div>
           <div class="section-title-group">
             <h2 class="section-title" id="skills-heading">Kiến thức và kỹ năng quan trọng nhất</h2>
           </div>
@@ -161,7 +161,7 @@
     <section class="section reflection-challenges-section" aria-labelledby="challenges-heading">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-index">02 / HIGHLIGHTS &amp; CHALLENGES</div>
+          <div class="section-index">02 / ĐIỂM TÂM ĐẮC &amp; THÁCH THỨC</div>
           <div class="section-title-group">
             <h2 class="section-title" id="challenges-heading">Điểm tâm đắc và thách thức đã vượt qua</h2>
           </div>
@@ -242,7 +242,7 @@
       <div class="container">
         <div class="purpose-editorial-layout">
           <div class="purpose-statement reveal">
-            <div class="section-index">03 / GROWTH &amp; FUTURE</div>
+            <div class="section-index">03 / ĐỊNH HƯỚNG TƯƠNG LAI</div>
             <h2 class="purpose-headline" id="growth-heading">
               Sự trưởng thành và kế hoạch áp dụng trong tương lai
             </h2>
@@ -302,6 +302,14 @@
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+
+        <!-- Ghi chú sử dụng AI -->
+        <div class="ai-note-trigger-wrap reveal">
+          <button type="button" class="ai-note-trigger" id="aiNoteTrigger" aria-haspopup="dialog"
+            aria-controls="aiNoteModal">
+            Ghi chú sử dụng AI
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -350,6 +358,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Ghi chú sử dụng AI -->
+  <div class="ai-note-modal" id="aiNoteModal" role="dialog" aria-modal="true" aria-labelledby="aiNoteTitle" hidden>
+    <div class="ai-note-backdrop" data-ai-note-close></div>
+    <div class="ai-note-dialog">
+      <button type="button" class="ai-note-close-btn" data-ai-note-close aria-label="Đóng ghi chú sử dụng AI">✕</button>
+      <h3 class="ai-note-title" id="aiNoteTitle">Ghi chú sử dụng AI</h3>
+      <p class="ai-note-body">
+        Tôi sử dụng Gemini, Claude để hỗ trợ chọn lọc và biên tập nội dung Portfolio, tạo tranh nền và phát triển mã
+        website.
+        Sáu báo cáo PDF đính kèm được giữ nguyên. Các công cụ AI dùng trong từng bài được ghi trong báo cáo tương ứng.
+      </p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
