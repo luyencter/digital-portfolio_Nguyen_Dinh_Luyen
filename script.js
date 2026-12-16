@@ -671,5 +671,137 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* --------------------------------------------------------------------------
+     7. HIỆU ỨNG 2 CÁNH ẢNH HUYỀN THOẠI AC MILAN (EMBERS + PARALLAX 3D + SPOTLIGHT)
+     -------------------------------------------------------------------------- */
+  const wingsRoot = document.createElement('div');
+  wingsRoot.className = 'milan-wings';
+  wingsRoot.setAttribute('aria-hidden', 'true');
+
+  const createEmbersMarkup = (side) => {
+    const count = 18;
+    const parts = [];
+    for (let i = 0; i < count; i += 1) {
+      const isGold = i % 3 === 0;
+      const isFar = i % 4 === 0;
+      const size = isFar ? (2.2 + (i % 3) * 0.6).toFixed(1) : (3.2 + (i % 4) * 1.1).toFixed(1);
+      // Tập trung hạt ở vùng rõ ảnh của mỗi cánh (trái: 6%–72%, phải: 28%–94%)
+      const xBase = side === 'left' ? 6 + ((i * 37) % 66) : 28 + ((i * 37) % 66);
+      const dur = (5.8 + (i % 6) * 1.15).toFixed(2);
+      const delay = (-((i * 1.37) % 9.5)).toFixed(2);
+      const sway = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 6)).toFixed(0);
+      const maxOp = isFar ? '0.52' : '0.88';
+      const blur = isFar ? '1.2px' : '0px';
+      const color = isGold ? '#FFD166' : '#FF2A4B';
+      const glow = isGold ? 'rgba(212, 175, 55, 0.9)' : 'rgba(229, 25, 55, 0.9)';
+
+      parts.push(
+        `<span class="milan-ember" style="--x:${xBase}%;--size:${size}px;--dur:${dur}s;--delay:${delay}s;--sway:${sway}px;--max-op:${maxOp};--blur:${blur};--ember-color:${color};--ember-glow:${glow}"></span>`
+      );
+    }
+    return parts.join('');
+  };
+
+  wingsRoot.innerHTML = `
+    <div class="milan-wing milan-wing--left">
+      <div class="milan-wing-img" id="milanWingLeftImg"></div>
+      <div class="milan-wing-spotlight" id="milanWingLeftSpot"></div>
+      <div class="milan-embers">${createEmbersMarkup('left')}</div>
+    </div>
+    <div class="milan-wing milan-wing--right">
+      <div class="milan-wing-img" id="milanWingRightImg"></div>
+      <div class="milan-wing-spotlight" id="milanWingRightSpot"></div>
+      <div class="milan-embers">${createEmbersMarkup('right')}</div>
+    </div>
+  `;
+
+  document.body.prepend(wingsRoot);
+  document.body.classList.add('has-milan-wings');
+
+  if (!prefersReducedMotion) {
+    const leftImg = document.getElementById('milanWingLeftImg');
+    const rightImg = document.getElementById('milanWingRightImg');
+    const leftSpot = document.getElementById('milanWingLeftSpot');
+    const rightSpot = document.getElementById('milanWingRightSpot');
+
+    let targetMouseX = 0.5;
+    let targetMouseY = 0.35;
+    let currentMouseX = 0.5;
+    let currentMouseY = 0.35;
+    let targetScrollRatio = 0;
+    let currentScrollRatio = 0;
+    let rafWingsId = null;
+
+    const updateScrollTarget = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      targetScrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (!rafWingsId) rafWingsId = requestAnimationFrame(renderWings);
+    };
+
+    const renderWings = () => {
+      rafWingsId = null;
+      currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+      currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+      currentScrollRatio += (targetScrollRatio - currentScrollRatio) * 0.08;
+
+      const offsetX = (currentMouseX - 0.5) * 18;
+      const offsetY = (currentScrollRatio - 0.5) * -44 + (currentMouseY - 0.5) * 14;
+      const tiltLeft = 2.5 + (currentMouseX - 0.5) * 6;
+      const tiltRight = -2.5 + (currentMouseX - 0.5) * 6;
+
+      // Đèn sân khấu: chuột nghiêng về bên nào thì cánh bên đó bừng sáng hơn
+      const leftFocus = Math.max(0, Math.min(1, 1 - currentMouseX * 1.25));
+      const rightFocus = Math.max(0, Math.min(1, currentMouseX * 1.25 - 0.25));
+      const spotYPercent = (18 + currentMouseY * 52 + currentScrollRatio * 14).toFixed(1);
+
+      if (leftImg && rightImg) {
+        leftImg.style.setProperty('--px', `${(-offsetX).toFixed(2)}px`);
+        leftImg.style.setProperty('--py', `${offsetY.toFixed(2)}px`);
+        leftImg.style.setProperty('--tilt', `${tiltLeft.toFixed(2)}deg`);
+        leftImg.style.setProperty('--wing-bright', (0.76 + leftFocus * 0.32).toFixed(2));
+        leftImg.style.setProperty('--wing-sat', (0.9 + leftFocus * 0.24).toFixed(2));
+
+        rightImg.style.setProperty('--px', `${(-offsetX).toFixed(2)}px`);
+        rightImg.style.setProperty('--py', `${(offsetY * 0.85).toFixed(2)}px`);
+        rightImg.style.setProperty('--tilt', `${tiltRight.toFixed(2)}deg`);
+        rightImg.style.setProperty('--wing-bright', (0.76 + rightFocus * 0.32).toFixed(2));
+        rightImg.style.setProperty('--wing-sat', (0.9 + rightFocus * 0.24).toFixed(2));
+      }
+
+      if (leftSpot && rightSpot) {
+        leftSpot.style.setProperty('--spot-x', '32%');
+        leftSpot.style.setProperty('--spot-y', `${spotYPercent}%`);
+        leftSpot.style.setProperty('--spot-opacity', (0.32 + leftFocus * 0.62).toFixed(2));
+
+        rightSpot.style.setProperty('--spot-x', '68%');
+        rightSpot.style.setProperty('--spot-y', `${spotYPercent}%`);
+        rightSpot.style.setProperty('--spot-opacity', (0.32 + rightFocus * 0.62).toFixed(2));
+      }
+
+      const settled =
+        Math.abs(targetMouseX - currentMouseX) < 0.001 &&
+        Math.abs(targetMouseY - currentMouseY) < 0.001 &&
+        Math.abs(targetScrollRatio - currentScrollRatio) < 0.001;
+
+      if (!settled) {
+        rafWingsId = requestAnimationFrame(renderWings);
+      }
+    };
+
+    window.addEventListener('scroll', updateScrollTarget, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch') return;
+        targetMouseX = event.clientX / Math.max(1, window.innerWidth);
+        targetMouseY = event.clientY / Math.max(1, window.innerHeight);
+        if (!rafWingsId) rafWingsId = requestAnimationFrame(renderWings);
+      },
+      { passive: true }
+    );
+
+    updateScrollTarget();
+  }
 });
 
