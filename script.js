@@ -745,10 +745,8 @@ document.addEventListener('DOMContentLoaded', () => {
       currentMouseY += (targetMouseY - currentMouseY) * 0.08;
       currentScrollRatio += (targetScrollRatio - currentScrollRatio) * 0.08;
 
-      const offsetX = (currentMouseX - 0.5) * 18;
-      const offsetY = (currentScrollRatio - 0.5) * -44 + (currentMouseY - 0.5) * 14;
-      const tiltLeft = 2.5 + (currentMouseX - 0.5) * 6;
-      const tiltRight = -2.5 + (currentMouseX - 0.5) * 6;
+      const tiltLeft = 1.8 + (currentMouseX - 0.5) * 5;
+      const tiltRight = -1.8 + (currentMouseX - 0.5) * 5;
 
       // Đèn sân khấu: chuột nghiêng về bên nào thì cánh bên đó bừng sáng hơn
       const leftFocus = Math.max(0, Math.min(1, 1 - currentMouseX * 1.25));
@@ -756,17 +754,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const spotYPercent = (18 + currentMouseY * 52 + currentScrollRatio * 14).toFixed(1);
 
       if (leftImg && rightImg) {
-        leftImg.style.setProperty('--px', `${(-offsetX).toFixed(2)}px`);
-        leftImg.style.setProperty('--py', `${offsetY.toFixed(2)}px`);
         leftImg.style.setProperty('--tilt', `${tiltLeft.toFixed(2)}deg`);
-        leftImg.style.setProperty('--wing-bright', (0.76 + leftFocus * 0.32).toFixed(2));
-        leftImg.style.setProperty('--wing-sat', (0.9 + leftFocus * 0.24).toFixed(2));
+        leftImg.style.setProperty('--wing-opacity', (0.74 + leftFocus * 0.26).toFixed(2));
 
-        rightImg.style.setProperty('--px', `${(-offsetX).toFixed(2)}px`);
-        rightImg.style.setProperty('--py', `${(offsetY * 0.85).toFixed(2)}px`);
         rightImg.style.setProperty('--tilt', `${tiltRight.toFixed(2)}deg`);
-        rightImg.style.setProperty('--wing-bright', (0.76 + rightFocus * 0.32).toFixed(2));
-        rightImg.style.setProperty('--wing-sat', (0.9 + rightFocus * 0.24).toFixed(2));
+        rightImg.style.setProperty('--wing-opacity', (0.74 + rightFocus * 0.26).toFixed(2));
       }
 
       if (leftSpot && rightSpot) {
