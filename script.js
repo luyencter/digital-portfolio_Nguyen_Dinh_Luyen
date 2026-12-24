@@ -7,6 +7,32 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  /* --------------------------------------------------------------------------
+     0. MÀN RÈM MỞ MÀN ROSSONERI TÁCH ĐÔI + VÒNG HUD CÔNG NGHỆ SỐ
+     -------------------------------------------------------------------------- */
+  const introCurtain = document.getElementById('introCurtain');
+  if (introCurtain) {
+    sessionStorage.setItem('dp_intro_seen', '1');
+    let introDone = false;
+
+    const openCurtain = () => {
+      if (introDone) return;
+      introDone = true;
+      introCurtain.classList.add('is-opening');
+      window.setTimeout(() => {
+        introCurtain.remove();
+      }, 960);
+    };
+
+    const autoTimer = window.setTimeout(openCurtain, 1050);
+
+    // Bấm chuột để bỏ qua ngay lập tức
+    introCurtain.addEventListener('click', () => {
+      window.clearTimeout(autoTimer);
+      openCurtain();
+    });
+  }
+
   const header = document.querySelector('.site-header');
   const menuToggle = document.getElementById('menuToggle');
   const primaryNav = document.getElementById('primaryNav');
@@ -794,6 +820,135 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     updateScrollTarget();
+  }
+
+  /* --------------------------------------------------------------------------
+     8. COMBO UI/UX PRO MAX: SPOTLIGHT BENTO + MAGNETIC CTA + PROGRESS + PAGE TRANSITION
+     -------------------------------------------------------------------------- */
+  // 8a. Thanh tiến độ đọc phát sáng trên đầu trang (thuần GPU scaleX)
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress-bar';
+  progressBar.setAttribute('aria-hidden', 'true');
+  progressBar.innerHTML = '<span class="scroll-progress-fill" id="scrollProgressFill"></span>';
+  document.body.prepend(progressBar);
+
+  const progressFill = document.getElementById('scrollProgressFill');
+  if (progressFill) {
+    let progressRaf = null;
+    const syncScrollProgress = () => {
+      progressRaf = null;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const scheduleProgress = () => {
+      if (!progressRaf) progressRaf = requestAnimationFrame(syncScrollProgress);
+    };
+
+    syncScrollProgress();
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', scheduleProgress, { passive: true });
+  }
+
+  // 8b. Chuyển trang mượt giữa index.html / projects.html / reflection.html
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-page-leaving');
+  });
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('http') ||
+        href.startsWith('mailto:') ||
+        href.endsWith('.pdf') ||
+        link.target === '_blank' ||
+        link.hasAttribute('download')
+      ) {
+        return;
+      }
+
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        event.preventDefault();
+        document.body.classList.add('is-page-leaving');
+        window.setTimeout(() => {
+          window.location.href = href;
+        }, 180);
+      });
+    });
+
+    // 8c. Nút Nam Châm (Magnetic CTA) trên các nút chính .btn-primary
+    document.querySelectorAll('.btn-primary').forEach((btn) => {
+      btn.addEventListener(
+        'pointermove',
+        (event) => {
+          if (event.pointerType === 'touch') return;
+          const rect = btn.getBoundingClientRect();
+          const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+          const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 7;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       9. HIỆU ỨNG GIẢI MÃ KỸ THUẬT SỐ (CYBER DECODE) CHO TÊN CHÍNH Ở HERO
+       ------------------------------------------------------------------------ */
+    const heroHeading = document.getElementById('hero-heading');
+    if (heroHeading) {
+      const originalText = heroHeading.textContent.trim();
+      const chars = '0123456789ABCDEF#@%*';
+      let decoding = false;
+
+      const runDecode = () => {
+        if (decoding) return;
+        decoding = true;
+        heroHeading.classList.add('is-decoding');
+        let frame = 0;
+        const totalFrames = originalText.length * 2 + 6;
+
+        const step = () => {
+          const lockedCount = Math.floor(frame / 2);
+          let out = '';
+          for (let i = 0; i < originalText.length; i += 1) {
+            const ch = originalText[i];
+            if (ch === ' ' || i < lockedCount) {
+              out += ch;
+            } else {
+              out += chars[(frame + i * 7) % chars.length];
+            }
+          }
+          heroHeading.textContent = out;
+          frame += 1;
+
+          if (frame <= totalFrames) {
+            requestAnimationFrame(step);
+          } else {
+            heroHeading.textContent = originalText;
+            heroHeading.classList.remove('is-decoding');
+            decoding = false;
+          }
+        };
+
+        requestAnimationFrame(step);
+      };
+
+      // Chạy giải mã ngay sau khi màn rèm mở (hoặc ngay lập tức nếu không có màn rèm)
+      const startDelay = document.getElementById('introCurtain') ? 1320 : 180;
+      window.setTimeout(runDecode, startDelay);
+
+      // Rê chuột vào tên để kích hoạt giải mã lại
+      heroHeading.addEventListener('mouseenter', runDecode);
+    }
   }
 });
 

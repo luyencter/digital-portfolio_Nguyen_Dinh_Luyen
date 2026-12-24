@@ -528,7 +528,9 @@ button {
 }
 
 .btn-secondary {
-  background-color: transparent;
+  background-color: rgba(11, 11, 15, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: var(--color-text-primary);
   border-color: var(--color-border-strong);
 }
@@ -586,11 +588,12 @@ button {
   object-fit: cover;
   object-position: center top;
   display: block;
+  transform: scale(1.045);
   transition: transform 0.5s var(--ease-out);
 }
 
 .hero-portrait-card:hover .portrait-img {
-  transform: scale(1.02);
+  transform: scale(1.07);
 }
 
 /* Ẩn thẻ img nếu chưa có file ảnh */
@@ -1482,7 +1485,7 @@ button {
 .project-trigger {
   width: 100%;
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: 146px 1fr auto;
   gap: 1rem 1.35rem;
   align-items: center;
   text-align: left;
@@ -1516,6 +1519,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--color-text-secondary);
 }
 
@@ -2660,11 +2664,13 @@ button {
 }
 
 .goal-card-featured .goal-desc code {
-  background-color: rgba(248, 247, 242, 0.16);
-  color: var(--color-bg-primary);
-  padding: 0.08rem 0.34rem;
-  border-radius: 4px;
+  background-color: rgba(11, 11, 15, 0.42);
+  color: #F8F7F2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.1rem 0.38rem;
+  border-radius: 5px;
   font-size: 0.85em;
+  font-weight: 500;
 }
 
 @media (max-width: 900px) {
@@ -3445,12 +3451,34 @@ button {
 .ai-note-dialog {
   position: relative;
   z-index: 2;
-  width: min(560px, 94vw);
-  padding: 2.25rem 2.25rem 2.1rem;
+  width: min(620px, 94vw);
+  padding: 2.15rem 2.15rem 2rem;
   background-color: #1A1715;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ai-note-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-note-block {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+}
+
+.ai-note-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-milan-gold);
+  margin-bottom: 0.4rem;
 }
 
 .ai-note-close-btn {
@@ -3521,14 +3549,14 @@ body.has-milan-wings::after {
 
 .milan-wing--left {
   left: 0;
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.42) 70%, rgba(0, 0, 0, 0) 94%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.42) 70%, rgba(0, 0, 0, 0) 94%);
 }
 
 .milan-wing--right {
   right: 0;
-  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.42) 70%, rgba(0, 0, 0, 0) 94%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.42) 70%, rgba(0, 0, 0, 0) 94%);
 }
 
 .milan-wing-img {
@@ -3662,6 +3690,388 @@ body.page-reflection .milan-wing--right .milan-wing-img {
 }
 
 /* ==========================================================================
+   MÀN RÈM MỞ MÀN ROSSONERI TÁCH ĐÔI (CINEMATIC SPLIT CURTAIN — INDEX.HTML)
+   ========================================================================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.intro-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(200, 16, 46, 0.16), transparent 62%),
+    #09090c;
+  transition: transform 0.78s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.intro-panel--left {
+  left: 0;
+  border-right: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.intro-panel--right {
+  right: 0;
+  border-left: 1px solid rgba(200, 16, 46, 0.25);
+}
+
+/* Vòng HUD Công nghệ số × AC Milan (GPU-only transform/opacity, 0% lag) */
+.intro-hud-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: min(410px, 86vw);
+  height: min(410px, 86vw);
+  transform: translate(-50%, -50%) scale(0.84);
+  opacity: 0;
+  pointer-events: none;
+  animation: hudRingIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.hud-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hud-layer--outer {
+  animation: hudSpinCW 7s linear infinite;
+}
+
+.hud-layer--mid {
+  animation: hudSpinCCW 4.8s linear infinite;
+}
+
+.hud-layer--inner {
+  animation: hudSpinCW 2.4s linear infinite;
+}
+
+.intro-curtain.is-opening .intro-hud-ring {
+  animation: hudRingOut 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hudRingIn {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes hudRingOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+}
+
+@keyframes hudSpinCW {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hudSpinCCW {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Khe sáng năng lượng bùng lên dọc trục giữa khi tách rèm */
+.intro-seam-flash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 3;
+  width: 4px;
+  transform: translateX(-50%) scaleY(0);
+  background: linear-gradient(180deg, transparent 0%, #ff3b5c 18%, #fff3c4 50%, #ff3b5c 82%, transparent 100%);
+  box-shadow: 0 0 28px 6px rgba(255, 215, 110, 0.85), 0 0 60px 16px rgba(229, 25, 55, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-curtain.is-opening .intro-seam-flash {
+  animation: seamFlashSplit 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes seamFlashSplit {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.15) scaleX(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1) scaleX(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1) scaleX(0.3);
+  }
+}
+
+.intro-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 1.5rem 2rem;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  animation: introCenterIn 0.48s var(--ease-out) 0.06s forwards;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.intro-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.intro-vnu-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: rgba(248, 247, 242, 0.94);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.intro-vnu-wrap img {
+  display: block;
+  object-fit: contain;
+}
+
+.intro-logo-sep {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.75), transparent);
+}
+
+.intro-milan-logo {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(200, 16, 46, 0.45));
+}
+
+.intro-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-milan-gold);
+}
+
+.intro-name {
+  font-size: clamp(1.55rem, 3.6vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1.15;
+}
+
+.intro-beam {
+  width: 190px;
+  height: 2.5px;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.intro-beam-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-milan-red), var(--color-milan-gold), var(--color-milan-red-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: introBeamSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+/* Trạng thái tách đôi màn rèm sang 2 bên */
+.intro-curtain.is-opening {
+  pointer-events: none;
+}
+
+.intro-curtain.is-opening .intro-center {
+  animation: introCenterOut 0.28s var(--ease-out) forwards;
+}
+
+.intro-curtain.is-opening .intro-panel--left {
+  transition-delay: 0.14s;
+  transform: translate3d(-102%, 0, 0);
+}
+
+.intro-curtain.is-opening .intro-panel--right {
+  transition-delay: 0.14s;
+  transform: translate3d(102%, 0, 0);
+}
+
+@keyframes introCenterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introCenterOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
+@keyframes introBeamSweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   COMBO UI/UX PRO MAX:
+   1. Nút bấm Nam Châm + Vệt sáng quét ngang (Magnetic Shimmer CTA)
+   2. Thanh tiến độ đọc phát sáng + Chuyển trang mượt
+   ========================================================================== */
+/* Nút chính: Vệt sáng ánh kim quét chéo + Nam châm theo chuột */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -65%;
+  width: 45%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 240, 196, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg) translateX(0);
+  opacity: 0;
+  transition: transform 0.65s var(--ease-out), opacity 0.25s ease-out;
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+  transform: skewX(-22deg) translateX(360%);
+}
+
+/* Thanh tiến độ đọc Rossoneri 2.5px sát mép trên màn hình */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 1200;
+  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-milan-red), var(--color-milan-red-bright) 60%, var(--color-milan-gold));
+  box-shadow: 0 0 10px rgba(229, 25, 55, 0.75);
+  will-change: transform;
+}
+
+/* Chuyển trang mượt không giật khung */
+main {
+  animation: pageFadeIn 0.34s var(--ease-out) both;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+body.is-page-leaving main {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after {
+    display: none;
+  }
+
+  main {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   HIỆU ỨNG GIẢI MÃ KỸ THUẬT SỐ CHO TÊN CHÍNH Ở HERO
+   ========================================================================== */
+#hero-heading {
+  cursor: default;
+}
+
+#hero-heading.is-decoding {
+  text-shadow: 0 0 18px rgba(229, 25, 55, 0.45), 0 0 8px rgba(212, 175, 55, 0.35);
+}
+
+/* ==========================================================================
    CHẾ ĐỘ IN & XUẤT FILE PDF (@media print)
    Tự động mở toàn bộ 6 bài tập để bản PDF nộp bài luôn đầy đủ nội dung
    ========================================================================== */
@@ -3671,6 +4081,8 @@ body.page-reflection .milan-wing--right .milan-wing-img {
   .projects-toolbar,
   .projects-next-bar,
   .milan-wings,
+  .intro-curtain,
+  .scroll-progress-bar,
   .ai-note-trigger-wrap,
   .ai-note-modal,
   .project-floating-dock,
