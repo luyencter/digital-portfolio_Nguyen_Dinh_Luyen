@@ -197,8 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dockStatusText) {
         const nextText =
           openIndices.length === total
-            ? `Mở tất cả (${total})`
-            : `Bài ${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+            ? `0${total} / 0${total}`
+            : `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         if (dockStatusText.textContent !== nextText) {
           dockStatusText.classList.add('is-updating');
           setTimeout(() => {

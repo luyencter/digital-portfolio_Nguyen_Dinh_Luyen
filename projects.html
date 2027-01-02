@@ -1681,25 +1681,34 @@
     </div>
   </footer>
 
-  <!-- Khối điều khiển vuông gọn ở góc dưới bên phải khi đang mở một bài tập -->
+  <!-- Thanh dọc điều khiển nhanh đặt sát mép phải khung nội dung khi đang mở bài tập -->
   <div class="project-floating-dock" id="projectFloatingDock" role="region"
     aria-label="Điều khiển nhanh bài tập đang xem" aria-hidden="true" inert>
-    <span class="dock-status" id="dockStatusText">Bài 01 / 06</span>
+    <span class="dock-status" id="dockStatusText">01 / 06</span>
 
-    <div class="dock-nav-pair">
-      <button type="button" class="dock-btn dock-btn-nav" id="dockPrevBtn" aria-label="Chuyển sang bài trước"
-        title="Bài trước">
-        <span aria-hidden="true">←</span>
-      </button>
-      <button type="button" class="dock-btn dock-btn-nav" id="dockNextBtn" aria-label="Chuyển sang bài tiếp theo"
-        title="Bài tiếp theo">
-        <span aria-hidden="true">→</span>
-      </button>
+    <button type="button" class="dock-btn dock-btn-nav" id="dockPrevBtn" aria-label="Chuyển sang bài trước"
+      title="Bài trước">
+      <span aria-hidden="true">↑</span>
+    </button>
+
+    <div class="dock-steps" aria-label="Chuyển nhanh theo số thứ tự bài">
+      <a href="#project-01" class="dock-step-link" data-project-jump="project-01" title="Bài 01 · Tệp và Thư mục">01</a>
+      <a href="#project-02" class="dock-step-link" data-project-jump="project-02" title="Bài 02 · Tìm kiếm">02</a>
+      <a href="#project-03" class="dock-step-link" data-project-jump="project-03" title="Bài 03 · Viết Prompt">03</a>
+      <a href="#project-04" class="dock-step-link" data-project-jump="project-04" title="Bài 04 · Hợp tác nhóm">04</a>
+      <a href="#project-05" class="dock-step-link" data-project-jump="project-05" title="Bài 05 · Sáng tạo AI">05</a>
+      <a href="#project-06" class="dock-step-link" data-project-jump="project-06" title="Bài 06 · Đạo đức AI">06</a>
     </div>
 
-    <button type="button" class="dock-btn dock-btn-collapse" id="dockCollapseBtn" aria-label="Thu gọn bài đang mở">
-      <span>Thu gọn</span>
-      <span aria-hidden="true">↑</span>
+    <button type="button" class="dock-btn dock-btn-nav" id="dockNextBtn" aria-label="Chuyển sang bài tiếp theo"
+      title="Bài tiếp theo">
+      <span aria-hidden="true">↓</span>
+    </button>
+
+    <button type="button" class="dock-btn dock-btn-collapse" id="dockCollapseBtn" aria-label="Thu gọn bài đang mở"
+      title="Thu gọn bài đang mở">
+      <span class="dock-collapse-text">Thu gọn</span>
+      <span aria-hidden="true">✕</span>
     </button>
   </div>
 
